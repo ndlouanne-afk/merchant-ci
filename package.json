@@ -10,7 +10,7 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsx watch src/cli/index.ts",
-    "start": "node dist/cli/index.js",
+    "start": "tsx src/cli/index.ts serve",
     "api": "node dist/api/server.js",
     "whatsapp": "tsx src/whatsapp-bot.ts",
     "test": "vitest",
