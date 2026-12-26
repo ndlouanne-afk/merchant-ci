@@ -1,0 +1,103 @@
+﻿# LICENCE COMMERCIALE â€” AGENT IA COMMERÃ‡ANT
+
+## Â© 2026 â€” Tous droits rÃ©servÃ©s
+
+---
+
+## 1. OBJET
+
+La prÃ©sente licence concerne le logiciel **"Agent IA CommerÃ§ant"** (ci-aprÃ¨s "le Logiciel"), un agent d'intelligence artificielle universel pour la gestion de commerce, incluant les modules de stock, commandes, comptabilitÃ©, marketing, analyse, support, conformitÃ©, outils et automatisation.
+
+---
+
+## 2. TYPES DE LICENCE
+
+### 2.1 Licence Personnelle (Particuliers)
+- **Usage** : Usage personnel uniquement
+- **Utilisateurs** : 1 utilisateur
+- **Support** : Email uniquement
+- **Mises Ã  jour** : Gratuites pendant 1 an
+- **Prix** : 25 000 FCFA
+
+### 2.2 Licence Commerciale (Entreprises)
+- **Usage** : Usage commercial
+- **Utilisateurs** : Jusqu'Ã  5 utilisateurs
+- **Support** : Email + WhatsApp + TÃ©lÃ©phone
+- **Mises Ã  jour** : Gratuites pendant 2 ans
+- **Personnalisation** : Incluse (logo, couleurs, nom)
+- **Prix** : 75 000 FCFA
+
+### 2.3 Licence Entreprise (Grandes entreprises)
+- **Usage** : Usage commercial illimitÃ©
+- **Utilisateurs** : IllimitÃ©
+- **Support** : Support dÃ©diÃ© 24/7
+- **Mises Ã  jour** : Gratuites Ã  vie
+- **Personnalisation** : ComplÃ¨te
+- **Formation** : 2 sessions incluses
+- **Prix** : 150 000 FCFA
+
+---
+
+## 3. CONDITIONS D'UTILISATION
+
+### 3.1 AutorisÃ©
+âœ… Installer et utiliser le Logiciel sur vos propres serveurs
+âœ… Modifier le code source pour votre usage interne
+âœ… IntÃ©grer le Logiciel Ã  vos systÃ¨mes existants
+âœ… Utiliser le Logiciel pour gÃ©rer votre commerce
+
+### 3.2 Interdit
+âŒ Revendre le Logiciel tel quel sans modification
+âŒ Distribuer le code source Ã  des tiers
+âŒ Supprimer les mentions de copyright
+âŒ Utiliser le Logiciel pour des activitÃ©s illÃ©gales
+âŒ Partager votre licence avec d'autres utilisateurs
+
+---
+
+## 4. GARANTIE
+
+Le Logiciel est fourni "tel quel", sans garantie expresse ou implicite. L'auteur ne peut Ãªtre tenu responsable des dommages directs ou indirects rÃ©sultant de l'utilisation du Logiciel.
+
+---
+
+## 5. SUPPORT TECHNIQUE
+
+### 5.1 Inclus selon la licence
+- Installation et configuration initiale
+- RÃ©solution de bugs
+- Mises Ã  jour de sÃ©curitÃ©
+
+### 5.2 Non inclus (payant)
+- DÃ©veloppement de fonctionnalitÃ©s personnalisÃ©es
+- Formation sur site
+- IntÃ©gration avec systÃ¨mes tiers non standards
+
+---
+
+## 6. DURÃ‰E ET RÃ‰SILIATION
+
+Cette licence est valable pour la durÃ©e choisie lors de l'achat. En cas de violation des conditions, l'auteur se rÃ©serve le droit de rÃ©silier la licence sans prÃ©avis.
+
+---
+
+## 7. LOI APPLICABLE
+
+Cette licence est rÃ©gie par les lois de la RÃ©publique de CÃ´te d'Ivoire. Tout litige sera soumis aux tribunaux compÃ©tents d'Abidjan.
+
+---
+
+## 8. CONTACT
+
+**Auteur** : [Votre Nom]
+**Email** : support@botcommercant.ci
+**WhatsApp** : +225 07 00 75 96 87
+**TÃ©lÃ©gram** : @BotCommerÃ§antSupport
+
+---
+
+**Pour acheter une licence, contactez-nous sur WhatsApp ou par email.**
+
+---
+
+*Ce document est un modÃ¨le. Veuillez le personnaliser avec vos informations rÃ©elles.*

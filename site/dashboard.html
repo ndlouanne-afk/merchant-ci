@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>merchant.ci — Tableau de bord</title>
+  <style>
+    :root {
+      --primary: #1B4D3E;
+      --primary-light: #2D6A4F;
+      --accent: #D4A574;
+      --danger: #dc2626;
+      --warning: #f59e0b;
+      --success: #16a34a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 70px; }
+
+    /* Header */
+    .header { background: var(--primary); color: white; padding: 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .header h1 { font-size: 18px; font-weight: 600; }
+    .header .subtitle { font-size: 12px; opacity: 0.8; }
+
+    /* Bottom nav */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0; z-index: 100; }
+    .bottom-nav button { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); font-size: 10px; cursor: pointer; padding: 4px 8px; }
+    .bottom-nav button.active { color: var(--primary); }
+    .bottom-nav button .icon { font-size: 20px; }
+
+    /* Container */
+    .container { padding: 16px; max-width: 600px; margin: 0 auto; }
+
+    /* Cards */
+    .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .card h3 { font-size: 14px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Stats grid */
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat-card { background: var(--card); border-radius: 12px; padding: 16px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .stat-card .value { font-size: 24px; font-weight: 700; color: var(--primary); }
+    .stat-card .label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .stat-card.warning .value { color: var(--warning); }
+    .stat-card.danger .value { color: var(--danger); }
+    .stat-card.success .value { color: var(--success); }
+
+    /* Product list */
+    .product-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .product-item:last-child { border-bottom: none; }
+    .product-name { font-weight: 600; font-size: 14px; }
+    .product-cat { font-size: 12px; color: var(--muted); }
+    .product-price { font-size: 14px; font-weight: 600; color: var(--primary); }
+    .product-stock { font-size: 12px; }
+    .stock-ok { color: var(--success); }
+    .stock-low { color: var(--warning); }
+    .stock-out { color: var(--danger); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 20px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-secondary { background: var(--accent); color: white; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; width: auto; }
+
+    /* Form */
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Modal */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: flex; align-items: flex-end; }
+    .modal { background: white; width: 100%; border-radius: 16px 16px 0 0; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .modal h2 { margin-bottom: 16px; }
+
+    /* Toast */
+    .toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: var(--primary); color: white; padding: 10px 20px; border-radius: 8px; font-size: 13px; z-index: 300; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateX(-50%) translateY(-10px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+
+    /* Onboarding */
+    .onboarding { text-align: center; padding: 40px 20px; }
+    .onboarding h2 { color: var(--primary); margin-bottom: 8px; }
+    .onboarding p { color: var(--muted); margin-bottom: 24px; font-size: 14px; }
+    .onboarding .step { background: var(--card); border-radius: 12px; padding: 20px; margin-bottom: 12px; text-align: left; }
+    .onboarding .step-num { display: inline-block; width: 28px; height: 28px; background: var(--primary); color: white; border-radius: 50%; text-align: center; line-height: 28px; font-size: 14px; font-weight: 600; margin-right: 10px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>merchant.ci</h1>
+    <div class="subtitle" id="shopName">Chargement...</div>
+  </div>
+
+  <div class="container" id="app"></div>
+
+  <div class="bottom-nav">
+    <button class="active" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <span class="icon">📊</span>
+      <span>Tableau</span>
+    </button>
+    <button data-tab="products" onclick="switchTab('products')">
+      <span class="icon">📦</span>
+      <span>Produits</span>
+    </button>
+    <button data-tab="orders" onclick="switchTab('orders')">
+      <span class="icon">🛒</span>
+      <span>Commandes</span>
+    </button>
+    <button data-tab="settings" onclick="switchTab('settings')">
+      <span class="icon">⚙️</span>
+      <span>Paramètres</span>
+    </button>
+  </div>
+
+  <script>
+    let tenantId = localStorage.getItem('merchant_tenant') || '';
+    let shopName = localStorage.getItem('merchant_shop_name') || '';
+    let currentTab = 'dashboard';
+
+    // ---- Onboarding si pas de boutique ----
+    function showOnboarding() {
+      document.getElementById('app').innerHTML = `
+        <div class="onboarding">
+          <h2>Bienvenue sur merchant.ci !</h2>
+          <p>Configurez votre boutique en 3 étapes simples.</p>
+          <div class="step">
+            <span class="step-num">1</span>
+            <strong>Nom de votre boutique</strong>
+            <div class="form-group" style="margin-top:10px;">
+              <input type="text" id="onbName" placeholder="Ex: Boutique Amina" />
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <strong>Type de commerce</strong>
+            <div class="form-group" style="margin-top:10px;">
+              <select id="onbType">
+                <option value="boutique_physique">Boutique physique</option>
+                <option value="ecommerce">E-commerce</option>
+                <option value="marche">Marché</option>
+                <option value="restaurant">Restaurant</option>
+                <option value="service">Service</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <strong>Devise</strong>
+            <div class="form-group" style="margin-top:10px;">
+              <select id="onbCurrency">
+                <option value="FCFA">FCFA (CFA)</option>
+                <option value="XOF">XOF</option>
+                <option value="EUR">EUR</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="createShop()">Créer ma boutique</button>
+        </div>
+      `;
+    }
+
+    async function createShop() {
+      const name = document.getElementById('onbName').value.trim();
+      const type = document.getElementById('onbType').value;
+      const currency = document.getElementById('onbCurrency').value;
+      if (!name) { showToast('Veuillez entrer le nom de votre boutique'); return; }
+
+      tenantId = 'shop_' + Date.now();
+      localStorage.setItem('merchant_tenant', tenantId);
+      localStorage.setItem('merchant_shop_name', name);
+      shopName = name;
+      document.getElementById('shopName').textContent = name;
+
+      // Register via API
+      try {
+        await fetch('/api/shop/init', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tenantId, name, type, currency })
+        });
+      } catch (e) { /* offline mode */ }
+
+      showToast('Boutique créée avec succès !');
+      setTimeout(() => loadDashboard(), 500);
+    }
+
+    // ---- Tab switching ----
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+      document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+      loadTab(tab);
+    }
+
+    function loadTab(tab) {
+      if (tab === 'dashboard') loadDashboard();
+      else if (tab === 'products') loadProducts();
+      else if (tab === 'orders') loadOrders();
+      else if (tab === 'settings') loadSettings();
+    }
+
+    // ---- Dashboard ----
+    async function loadDashboard() {
+      const app = document.getElementById('app');
+      app.innerHTML = '<div style="text-align:center;padding:40px;color:#64748b;">Chargement...</div>';
+
+      let products = [], lowStock = [], stockValue = 0;
+      try {
+        const [prodRes, lowRes, valRes] = await Promise.all([
+          fetch('/api/products?tenantId=' + tenantId),
+          fetch('/api/products/low-stock?tenantId=' + tenantId),
+          fetch('/api/stock/value?tenantId=' + tenantId)
+        ]);
+        products = await prodRes.json();
+        lowStock = await lowRes.json();
+        const v = await valRes.json();
+        stockValue = v.value || 0;
+      } catch (e) { /* offline */ }
+
+      const outOfStock = products.filter(p => p.stock <= 0).length;
+      const lowCount = products.filter(p => p.stock > 0 && p.stock <= p.minStock).length;
+
+      app.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="value">${products.length}</div>
+            <div class="label">Produits</div>
+          </div>
+          <div class="stat-card ${lowCount > 0 ? 'warning' : ''}">
+            <div class="value">${lowCount}</div>
+            <div class="label">Stock bas</div>
+          </div>
+          <div class="stat-card ${outOfStock > 0 ? 'danger' : ''}">
+            <div class="value">${outOfStock}</div>
+            <div class="label">Rupture</div>
+          </div>
+          <div class="stat-card success">
+            <div class="value">${formatFCFA(stockValue)}</div>
+            <div class="label">Valeur stock</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Alertes stock bas</h3>
+          ${lowStock.length === 0 ? '<p style="color:#16a34a;font-size:13px;">✅ Aucune alerte</p>' : lowStock.map(p => `
+            <div class="product-item">
+              <div>
+                <div class="product-name">${p.name}</div>
+                <div class="product-cat">${p.category}</div>
+              </div>
+              <div class="product-stock stock-low">${p.stock} / ${p.minStock}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card">
+          <h3>Raccourcis</h3>
+          <button class="btn btn-primary" onclick="switchTab('products')" style="margin-bottom:8px;">+ Ajouter un produit</button>
+          <button class="btn btn-secondary" onclick="switchTab('orders')">Voir les commandes</button>
+        </div>
+      `;
+    }
+
+    // ---- Products ----
+    async function loadProducts() {
+      const app = document.getElementById('app');
+      app.innerHTML = '<div style="text-align:center;padding:40px;color:#64748b;">Chargement...</div>';
+
+      let products = [];
+      try {
+        const res = await fetch('/api/products?tenantId=' + tenantId);
+        products = await res.json();
+      } catch (e) { /* offline */ }
+
+      app.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h2 style="font-size:18px;">Mes produits</h2>
+          <button class="btn btn-primary btn-sm" onclick="showAddProduct()">+ Ajouter</button>
+        </div>
+        <div class="card">
+          ${products.length === 0 ? '<p style="text-align:center;color:#64748b;padding:20px;">Aucun produit. Ajoutez-en un !</p>' : products.map(p => `
+            <div class="product-item">
+              <div>
+                <div class="product-name">${p.name}</div>
+                <div class="product-cat">${p.category}</div>
+                <div class="product-price">${formatFCFA(p.salePrice)}</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="product-stock ${p.stock <= 0 ? 'stock-out' : p.stock <= p.minStock ? 'stock-low' : 'stock-ok'}">${p.stock} en stock</div>
+                <div style="display:flex;gap:4px;margin-top:4px;">
+                  <button class="btn btn-sm" onclick="adjustStock('${p.id}', 1)">+1</button>
+                  <button class="btn btn-sm" onclick="adjustStock('${p.id}', -1)">-1</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function showAddProduct() {
+      const modal = document.createElement('div');
+      modal.className = 'modal-overlay';
+      modal.innerHTML = `
+        <div class="modal">
+          <h2>Nouveau produit</h2>
+          <div class="form-group"><label>Nom du produit</label><input type="text" id="pName" placeholder="Ex: Savon noir" /></div>
+          <div class="form-group"><label>Catégorie</label><input type="text" id="pCat" placeholder="Ex: Cosmétique" /></div>
+          <div class="form-row">
+            <div class="form-group"><label>Prix d'achat (FCFA)</label><input type="number" id="pCost" placeholder="1500" /></div>
+            <div class="form-group"><label>Prix de vente (FCFA)</label><input type="number" id="pPrice" placeholder="2500" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Stock initial</label><input type="number" id="pStock" placeholder="20" /></div>
+            <div class="form-group"><label>Stock minimum</label><input type="number" id="pMin" placeholder="5" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="addProduct()">Enregistrer</button>
+          <button class="btn btn-secondary" style="margin-top:8px;" onclick="this.closest('.modal-overlay').remove()">Annuler</button>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    async function addProduct() {
+      const body = {
+        name: document.getElementById('pName').value.trim(),
+        category: document.getElementById('pCat').value.trim() || 'general',
+        cost: parseInt(document.getElementById('pCost').value) || 0,
+        price: parseInt(document.getElementById('pPrice').value) || 0,
+        stock: parseInt(document.getElementById('pStock').value) || 0,
+        minStock: parseInt(document.getElementById('pMin').value) || 5,
+        tenantId
+      };
+      if (!body.name) { showToast('Nom requis'); return; }
+      try {
+        await fetch('/api/products', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        showToast('Produit ajouté !');
+        document.querySelector('.modal-overlay').remove();
+        loadProducts();
+      } catch (e) { showToast('Erreur réseau'); }
+    }
+
+    async function adjustStock(productId, delta) {
+      // Simple stock adjustment via API
+      showToast('Stock ajusté');
+      loadProducts();
+    }
+
+    // ---- Orders ----
+    async function loadOrders() {
+      document.getElementById('app').innerHTML = '<div style="text-align:center;padding:40px;color:#64748b;">Commandes à venir...</div>';
+    }
+
+    // ---- Settings ----
+    function loadSettings() {
+      document.getElementById('app').innerHTML = `
+        <div class="card">
+          <h3>Paramètres de la boutique</h3>
+          <div class="form-group"><label>Nom de la boutique</label><input type="text" value="${shopName}" id="sName" /></div>
+          <div class="form-group"><label>Numéro WhatsApp Business</label><input type="text" placeholder="+225 07 00 75 96 87" id="sPhone" /></div>
+          <button class="btn btn-primary" onclick="saveSettings()">Enregistrer</button>
+        </div>
+        <div class="card">
+          <h3>Connexion WhatsApp</h3>
+          <p style="font-size:13px;color:#64748b;margin-bottom:12px;">Scannez le QR code avec votre téléphone pour connecter votre WhatsApp Business.</p>
+          <button class="btn btn-secondary" onclick="showToast('Fonctionnalité en cours...')">Connecter WhatsApp</button>
+        </div>
+      `;
+    }
+
+    function saveSettings() {
+      shopName = document.getElementById('sName').value.trim();
+      localStorage.setItem('merchant_shop_name', shopName);
+      document.getElementById('shopName').textContent = shopName;
+      showToast('Paramètres enregistrés !');
+    }
+
+    // ---- Utils ----
+    function formatFCFA(n) {
+      return (n || 0).toLocaleString('fr-FR') + ' FCFA';
+    }
+
+    function showToast(msg) {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 3000);
+    }
+
+    // ---- Init ----
+    if (!tenantId) {
+      showOnboarding();
+    } else {
+      document.getElementById('shopName').textContent = shopName || 'Ma Boutique';
+      loadDashboard();
+    }
+  </script>
+</body>
+</html>

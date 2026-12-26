@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>merchant.ci  —  Assistant IA & Commerce en Côte d'Ivoire</title>
+  <meta name="description" content="Plateforme intelligente pour commerçants en Côte d'Ivoire : inventaire, WhatsApp, paiements et assistant client 24/7." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Styles spécifiques pour le widget de chat intégré merchant.ci */
+    .chat-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      font-family: inherit;
+    }
+    .chat-btn {
+      background: #1B4D3E;
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 22px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s;
+    }
+    .chat-btn:hover { transform: scale(1.05); }
+    .chat-btn img { width: 24px; height: 24px; object-fit: contain; }
+
+    .chat-box {
+      position: absolute;
+      bottom: 70px;
+      right: 0;
+      width: 360px;
+      max-width: calc(100vw - 48px);
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+    }
+    .chat-box.ouvert { display: flex; }
+    .chat-header {
+      background: #1B4D3E;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chat-header-info { display: flex; align-items: center; gap: 10px; }
+    .chat-header img { width: 32px; height: 32px; background: #fff; border-radius: 50%; padding: 2px; }
+    .chat-header h4 { margin: 0; font-size: 16px; font-weight: 600; }
+    .chat-header span { font-size: 12px; color: #a3e635; }
+    .chat-close { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; }
+
+    .chat-body {
+      padding: 16px;
+      height: 280px;
+      overflow-y: auto;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-msg {
+      max-width: 80%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .chat-msg.bot {
+      background: #ffffff;
+      color: #1e293b;
+      align-self: flex-start;
+      border: 1px solid #e2e8f0;
+    }
+    .chat-msg.user {
+      background: #1B4D3E;
+      color: #ffffff;
+      align-self: flex-end;
+    }
+    .chat-footer {
+      padding: 12px;
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-footer input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    .chat-footer input:focus { border-color: #1B4D3E; }
+    .chat-footer button {
+      background: #D4A574;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chat-footer button:hover { background: #b88d5e; }
+    .name-prompt {
+      display: flex;
+      gap: 8px;
+      padding: 8px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      align-items: center;
+    }
+    .name-prompt input { flex: 1; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur entete-interieur">
+      <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 8px;">
+        <img src="logo.png" alt="merchant.ci logo" style="height: 36px; width: auto;" />
+        <span>merchant.ci</span>
+      </a>
+      <nav class="navigation" aria-label="Navigation principale">
+        <a href="index.html" class="actif">Accueil</a>
+        <a href="produits.html">Catalogue</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://wa.me/2250700759687?text=Bonjour%2C%20je%20suis%20intéressé" target="_blank" style="color: #1B4D3E; font-weight: 600;">WhatsApp</a>
+      </nav>
+      <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="heros">
+      <div class="conteneur heros-grille">
+        <div>
+          <span class="etiquette">—x!——x!— Solution pour Commerçants en Côte d'Ivoire</span>
+          <h1>Votre assistant IA sur WhatsApp & Web pour vendre plus.</h1>
+          <p class="accroche">
+            Automatisez votre stock, vos prix, vos factures et répondez instantanément à vos clients 24h/24
+            avec [merchant.ci](site/index.html). Intégration Mobile Money & WhatsApp transparente.
+          </p>
+          <div class="heros-actions">
+            <a href="produits.html" class="btn btn-principal">Voir le catalogue</a>
+            <a href="inscription.html" class="btn btn-secondaire">Créer ma boutique</a>
+          </div>
+        </div>
+        <div class="heros-visuel" role="img" aria-label="Visuel merchant.ci" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1B4D3E, #2D6A4F);">
+          <div class="pastille" style="text-align: center; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
+            <img src="logo.png" alt="Logo" style="height: 60px; margin-bottom: 10px;" />
+            <div class="nom-produit" style="color: #1B4D3E; font-size: 18px; font-weight: bold;">merchant.ci v1.0</div>
+            <div class="prix" style="color: #D4A574; font-size: 14px;">Actif 24/7 sur WhatsApp</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="conteneur">
+        <div class="section-entete">
+          <div>
+            <h2 class="titre-section">Nos Produits & Articles</h2>
+            <p class="sous-titre-section">Gérés automatiquement par l'Agent IA merchant.ci.</p>
+          </div>
+          <a href="produits.html" class="btn btn-secondaire">Voir tout</a>
+        </div>
+        <div class="grille-produits" id="grille-accueil">
+          <!-- Dynamique ou statique -->
+          <article class="carte-produit">
+            <div class="produit-visuel" data-couleur="1">Savon</div>
+            <div class="produit-corps">
+              <span class="produit-categorie">Cosmétique</span>
+              <h3 class="produit-nom">Savon Noir & Miel</h3>
+              <p class="produit-description">Purifiant naturel, idéal pour le soin de la peau en Côte d'Ivoire.</p>
+              <div class="produit-pied">
+                <span class="produit-prix">2 500 FCFA</span>
+                <button class="produit-ajout" onclick="alert('Ajouté au panier !')">Commander</button>
+              </div>
+            </div>
+          </article>
+          <article class="carte-produit">
+            <div class="produit-visuel" data-couleur="2">Karité</div>
+            <div class="produit-corps">
+              <span class="produit-categorie">Soin</span>
+              <h3 class="produit-nom">Beurre de Karité Pur</h3>
+              <p class="produit-description">Hydratation intense pour le corps et les cheveux.</p>
+              <div class="produit-pied">
+                <span class="produit-prix">3 500 FCFA</span>
+                <button class="produit-ajout" onclick="alert('Ajouté au panier !')">Commander</button>
+              </div>
+            </div>
+          </article>
+          <article class="carte-produit">
+            <div class="produit-visuel" data-couleur="3">Huile</div>
+            <div class="produit-corps">
+              <span class="produit-categorie">Bien-être</span>
+              <h3 class="produit-nom">Huile de Coco Bio</h3>
+              <p class="produit-description">100% naturelle, pressée à froid.</p>
+              <div class="produit-pied">
+                <span class="produit-prix">4 000 FCFA</span>
+                <button class="produit-ajout" onclick="alert('Ajouté au panier !')">Commander</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Widget Chat Flottant Assistance IA -->
+    <div class="chat-widget">
+      <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+          <div class="chat-header-info">
+            <img src="logo.png" alt="Logo" />
+            <div>
+              <h4>merchant.ci Assistant</h4>
+              <span>● — En ligne 24/7</span>
+            </div>
+          </div>
+          <button class="chat-close" id="chatClose">&times;</button>
+        </div>
+        <div class="name-prompt" id="namePrompt">
+          <input type="text" id="customerNameInput" placeholder="Votre nom (ex: Amina)..." />
+          <button id="setNameBtn">Valider</button>
+        </div>
+        <div class="chat-body" id="chatBody">
+          <div class="chat-msg bot">Bonjour ! Je suis l'assistant IA de merchant.ci. Entrez votre nom ci-dessus puis posez-moi vos questions ou tapez *aide*.</div>
+        </div>
+        <div class="chat-footer">
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Écrivez votre message..." disabled />
+            <button id="chatSend" disabled>Envoyer</button>
+          </div>
+        </div>
+      </div>
+      <button class="chat-btn" id="chatToggle">
+        <img src="logo.png" alt="Chat" />
+        Discuter avec l'IA —x!——x!—
+      </button>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <div class="pied-grille">
+        <div>
+          <div class="logo" style="display: flex; align-items: center; gap: 8px;">
+            <img src="logo.png" alt="Logo" style="height: 28px;" />
+            <span>merchant.ci</span>
+          </div>
+          <p>L'assistant IA intelligent pour tous les commerçants de Côte d'Ivoire.</p>
+        </div>
+        <div>
+          <h4>Liens rapides</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="produits.html">Catalogue</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://wa.me/2250700759687" target="_blank">WhatsApp direct</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <p>&copy; 2026 merchant.ci  —  Abidjan, Côte d'Ivoire. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Gestion du Chat Widget Assistant IA merchant.ci
+    const chatToggle = document.getElementById('chatToggle');
+    const chatBox = document.getElementById('chatBox');
+    const chatClose = document.getElementById('chatClose');
+    const namePrompt = document.getElementById('namePrompt');
+    const customerNameInput = document.getElementById('customerNameInput');
+    const setNameBtn = document.getElementById('setNameBtn');
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+
+    let clientName = localStorage.getItem('merchant_client_name') || '';
+
+    if (clientName) {
+      namePrompt.style.display = 'none';
+      chatInput.disabled = false;
+      chatSend.disabled = false;
+      chatInput.placeholder = `Écrivez en tant que ${clientName}...`;
+    }
+
+    setNameBtn.addEventListener('click', () => {
+      const val = customerNameInput.value.trim();
+      if (val) {
+        clientName = val;
+        localStorage.setItem('merchant_client_name', clientName);
+        namePrompt.style.display = 'none';
+        chatInput.disabled = false;
+        chatSend.disabled = false;
+        chatInput.placeholder = `Écrivez en tant que ${clientName}...`;
+        appendMessage(`Enchanté ${clientName} ! Comment puis-je vous aider ?`, 'bot');
+      }
+    });
+
+    chatToggle.addEventListener('click', () => {
+      chatBox.classList.toggle('ouvert');
+    });
+
+    chatClose.addEventListener('click', () => {
+      chatBox.classList.remove('ouvert');
+    });
+
+    function appendMessage(text, sender) {
+      const div = document.createElement('div');
+      div.className = `chat-msg ${sender}`;
+      div.innerText = text;
+      chatBody.appendChild(div);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    async function sendMsg() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      if (!clientName) {
+        alert('Veuillez entrer votre nom d\'abord.');
+        return;
+      }
+      appendMessage(text, 'user');
+      chatInput.value = '';
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ customerName: clientName, message: text })
+        });
+        const data = await res.json();
+        appendMessage(data.reply, 'bot');
+      } catch (err) {
+        appendMessage(`Bonjour ${clientName}, j'ai bien reçu : "${text}". (Mode hors-ligne: le serveur API n'est pas joint).`, 'bot');
+      }
+    }
+
+    chatSend.addEventListener('click', sendMsg);
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMsg();
+    });
+  </script>
+</body>
+</html>
+

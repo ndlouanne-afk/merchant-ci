@@ -1,0 +1,160 @@
+﻿
+==============================================
+  LE MARCHE PERDU
+==============================================
+Tu es un vendeur de cosmétiques dans un marché abandonné.
+Trois adversaires se dressent sur ton rayon. Survivre = victoire.
+
+
+--- Vague 1/3 : Le client râleur ---
+« Alors, ça coûte combien, ça ? »
+
+Le client râleur : [####################] 16/16
+Toi : [####################] 40/40   Potions : 4
+Ton tour (a/d/p) : Tu attaques : 8 dégâts.
+Le client râleur t'attaque : 3 dégâts.
+
+Le client râleur : [##########----------] 8/16
+Toi : [##################--] 37/40   Potions : 4
+Ton tour (a/d/p) : Tu te croucas, prêt à encaisser.
+Le client râleur attaque, mais ta défense réduit les dégâts : 2.
+
+Le client râleur : [##########----------] 8/16
+Toi : [##################--] 37/40   Potions : 4
+Ton tour (a/d/p) : Tu attaques : 5 dégâts.
+Le client râleur t'attaque : 4 dégâts.
+
+Le client râleur : [####----------------] 3/16
+Toi : [################----] 33/40   Potions : 4
+Ton tour (a/d/p) : Tu te croucas, prêt à encaisser.
+Le client râleur attaque, mais ta défense réduit les dégâts : 1.
+
+Le client râleur : [####----------------] 3/16
+Toi : [################----] 33/40   Potions : 4
+Ton tour (a/d/p) : Tu bois une potion : 7 PV récupérés. (potions restantes : 3)
+Le client râleur t'attaque : 5 dégâts.
+
+Le client râleur : [####----------------] 3/16
+Toi : [##################--] 35/40   Potions : 3
+Ton tour (a/d/p) : Tu attaques : 7 dégâts.
+
+Le client râleur s'est effondré !
+
+--- Vague 2/3 : Le douanier curieux ---
+« Montre-moi tout ce que tu as, moi je tout vois. »
+
+Le douanier curieux : [####################] 22/22
+Toi : [##################--] 35/40   Potions : 3
+Ton tour (a/d/p) : Tu te croucas, prêt à encaisser.
+Le douanier curieux attaque, mais ta défense réduit les dégâts : 3.
+
+Le douanier curieux : [####################] 22/22
+Toi : [##################--] 35/40   Potions : 3
+Ton tour (a/d/p) : Tu attaques : 5 dégâts.
+Le douanier curieux t'attaque : 4 dégâts.
+
+Le douanier curieux : [###############-----] 17/22
+Toi : [################----] 31/40   Potions : 3
+Ton tour (a/d/p) : Tu te croucas, prêt à encaisser.
+Le douanier curieux attaque, mais ta défense réduit les dégâts : 2.
+
+Le douanier curieux : [###############-----] 17/22
+Toi : [################----] 31/40   Potions : 3
+Ton tour (a/d/p) : Tu bois une potion : 9 PV récupérés. (potions restantes : 2)
+Le douanier curieux t'attaque : 7 dégâts.
+
+Le douanier curieux : [###############-----] 17/22
+Toi : [################----] 33/40   Potions : 2
+Ton tour (a/d/p) : Tu attaques : 5 dégâts.
+Le douanier curieux t'attaque : 6 dégâts.
+
+Le douanier curieux : [###########---------] 12/22
+Toi : [##############------] 27/40   Potions : 2
+Ton tour (a/d/p) : Tu te croucas, prêt à encaisser.
+Le douanier curieux attaque, mais ta défense réduit les dégâts : 2.
+
+Le douanier curieux : [###########---------] 12/22
+Toi : [##############------] 27/40   Potions : 2
+Ton tour (a/d/p) : Tu attaques : 7 dégâts.
+Le douanier curieux t'attaque : 4 dégâts.
+
+Le douanier curieux : [#####---------------] 5/22
+Toi : [############--------] 23/40   Potions : 2
+Ton tour (a/d/p) : Tu te croucas, prêt à encaisser.
+Le douanier curieux attaque, mais ta défense réduit les dégâts : 3.
+
+Le douanier curieux : [#####---------------] 5/22
+Toi : [############--------] 23/40   Potions : 2
+Ton tour (a/d/p) : Tu bois une potion : 10 PV récupérés. (potions restantes : 1)
+Le douanier curieux t'attaque : 4 dégâts.
+
+Le douanier curieux : [#####---------------] 5/22
+Toi : [##############------] 29/40   Potions : 1
+Ton tour (a/d/p) : Tu attaques : 6 dégâts.
+
+Le douanier curieux s'est effondré !
+
+--- Vague 3/3 : Le fournisseur grognon ---
+« Tu paies ou tu pars. »
+
+Le fournisseur grognon : [####################] 30/30
+Toi : [##############------] 29/40   Potions : 1
+Ton tour (a/d/p) : Tu te croucas, prêt à encaisser.
+Le fournisseur grognon attaque, mais ta défense réduit les dégâts : 3.
+
+Le fournisseur grognon : [####################] 30/30
+Toi : [##############------] 29/40   Potions : 1
+Ton tour (a/d/p) : Tu attaques : 5 dégâts.
+Le fournisseur grognon t'attaque : 7 dégâts.
+
+Le fournisseur grognon : [#################---] 25/30
+Toi : [###########---------] 22/40   Potions : 1
+Ton tour (a/d/p) : Tu te croucas, prêt à encaisser.
+Le fournisseur grognon attaque, mais ta défense réduit les dégâts : 3.
+
+Le fournisseur grognon : [#################---] 25/30
+Toi : [###########---------] 22/40   Potions : 1
+Ton tour (a/d/p) : Tu bois une potion : 10 PV récupérés. (potions restantes : 0)
+Le fournisseur grognon t'attaque : 7 dégâts.
+
+Le fournisseur grognon : [#################---] 25/30
+Toi : [############--------] 25/40   Potions : 0
+Ton tour (a/d/p) : Tu attaques : 7 dégâts.
+Le fournisseur grognon t'attaque : 7 dégâts.
+
+Le fournisseur grognon : [############--------] 18/30
+Toi : [#########-----------] 18/40   Potions : 0
+Ton tour (a/d/p) : Tu te croucas, prêt à encaisser.
+Le fournisseur grognon attaque, mais ta défense réduit les dégâts : 3.
+
+Le fournisseur grognon : [############--------] 18/30
+Toi : [#########-----------] 18/40   Potions : 0
+Ton tour (a/d/p) : Tu attaques : 6 dégâts.
+Le fournisseur grognon t'attaque : 9 dégâts.
+
+Le fournisseur grognon : [########------------] 12/30
+Toi : [####----------------] 9/40   Potions : 0
+Ton tour (a/d/p) : Tu te croucas, prêt à encaisser.
+Le fournisseur grognon attaque, mais ta défense réduit les dégâts : 3.
+
+Le fournisseur grognon : [########------------] 12/30
+Toi : [####----------------] 9/40   Potions : 0
+Ton tour (a/d/p) :   Choix invalide. Tape a (attaquer), d (se défendre) ou p (potion).
+Ton tour (a/d/p) : Tu attaques : 5 dégâts.
+Le fournisseur grognon t'attaque : 6 dégâts.
+
+Le fournisseur grognon : [#####---------------] 7/30
+Toi : [##------------------] 3/40   Potions : 0
+Ton tour (a/d/p) : Tu te croucas, prêt à encaisser.
+Le fournisseur grognon attaque, mais ta défense réduit les dégâts : 3.
+
+Le fournisseur grognon : [#####---------------] 7/30
+Toi : [##------------------] 3/40   Potions : 0
+Ton tour (a/d/p) : Tu attaques : 4 dégâts.
+Le fournisseur grognon t'attaque : 7 dégâts.
+
+[--------------------] 0/40
+
+Tu as perdu avec 0 potion(s) en réserve.
+
+Rejouer ? (o/n) : Merci d'avoir joué !

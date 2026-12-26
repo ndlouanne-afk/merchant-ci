@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>merchant.ci — Inscription</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: linear-gradient(135deg, #1B4D3E 0%, #2D6A4F 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .card { background: white; border-radius: 20px; padding: 32px 24px; max-width: 420px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+    .card h1 { color: #1B4D3E; font-size: 24px; margin-bottom: 4px; text-align: center; }
+    .card .sub { color: #64748b; font-size: 14px; text-align: center; margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #1e293b; margin-bottom: 6px; }
+    .form-group input, .form-group select { width: 100%; padding: 14px 16px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 16px; outline: none; transition: border-color 0.2s; }
+    .form-group input:focus, .form-group select:focus { border-color: #1B4D3E; }
+    .btn { width: 100%; padding: 16px; background: #1B4D3E; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .btn:active { transform: scale(0.98); }
+    .success { display: none; text-align: center; }
+    .success h2 { color: #16a34a; margin-bottom: 8px; }
+    .success p { color: #64748b; font-size: 14px; margin-bottom: 20px; }
+    .wa-btn { display: inline-block; background: #25D366; color: white; padding: 14px 28px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+    .step { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .step-num { width: 32px; height: 32px; background: #1B4D3E; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+    .step-text { font-size: 13px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="card" id="formCard">
+    <h1>merchant.ci</h1>
+    <p class="sub">Créez votre boutique en 30 secondes</p>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">Entrez les informations de votre boutique</div>
+    </div>
+
+    <div class="form-group">
+      <label>Nom de votre boutique</label>
+      <input type="text" id="shopName" placeholder="Ex: Boutique Amina" autocomplete="organization" />
+    </div>
+    <div class="form-group">
+      <label>Type de commerce</label>
+      <select id="shopType">
+        <option value="boutique_physique">Boutique physique</option>
+        <option value="ecommerce">E-commerce</option>
+        <option value="marche">Marché</option>
+        <option value="restaurant">Restaurant</option>
+        <option value="service">Service</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Votre numéro WhatsApp</label>
+      <input type="tel" id="phone" placeholder="+225 07 00 75 96 87" autocomplete="tel" />
+    </div>
+    <div class="form-group">
+      <label>Votre nom</label>
+      <input type="text" id="ownerName" placeholder="Ex: Amina" autocomplete="name" />
+    </div>
+
+    <button class="btn" onclick="createShop()">Créer ma boutique</button>
+  </div>
+
+  <div class="card success" id="successCard">
+    <h2>✅ Boutique créée !</h2>
+    <p>Votre boutique est prête. Connectez-vous à WhatsApp pour commencer à vendre.</p>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">Connectez votre WhatsApp Business</div>
+    </div>
+    <a class="wa-btn" href="https://wa.me/2250700759687?text=Bonjour%2C%20je%20viens%20de%20créer%20ma%20boutique%20sur%20merchant.ci" target="_blank">Ouvrir WhatsApp</a>
+    <div style="margin-top:20px;">
+      <a href="dashboard.html" style="color:#1B4D3E;font-weight:600;text-decoration:none;">Aller au tableau de bord →</a>
+    </div>
+  </div>
+
+  <script>
+    async function createShop() {
+      const name = document.getElementById('shopName').value.trim();
+      const type = document.getElementById('shopType').value;
+      const phone = document.getElementById('phone').value.trim();
+      const owner = document.getElementById('ownerName').value.trim();
+
+      if (!name || !phone || !owner) {
+        alert('Veuillez remplir tous les champs.');
+        return;
+      }
+
+      const tenantId = 'shop_' + Date.now();
+      localStorage.setItem('merchant_tenant', tenantId);
+      localStorage.setItem('merchant_shop_name', name);
+      localStorage.setItem('merchant_phone', phone);
+      localStorage.setItem('merchant_owner', owner);
+
+      try {
+        await fetch('/api/shop/init', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tenantId, name, type, phone, owner })
+        });
+      } catch (e) { /* offline */ }
+
+      document.getElementById('formCard').style.display = 'none';
+      document.getElementById('successCard').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

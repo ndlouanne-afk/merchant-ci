@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+
+# Misc
+*.tgz
+.cache/
+
+# Database
+merchant.db
+merchant.db.bak
+*.db
+
+# WhatsApp auth
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Local artifacts
+AppData/
+android/
+_backup_*/
+_probe.cjs
+_test_chat.cjs
+.claude/

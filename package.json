@@ -1,0 +1,56 @@
+{
+  "name": "universal-merchant-agent",
+  "version": "1.0.0",
+  "description": "Agent IA universel pour tout type de commerçant (boutique, e-commerce, marché, services, restauration, etc.)",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "merchant-agent": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/cli.ts",
+    "start": "node dist/cli.js",
+    "api": "node dist/api/server.js",
+    "whatsapp": "tsx src/whatsapp-bot.ts",
+    "test": "vitest",
+    "lint": "eslint src --ext .ts"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@fastify/static": "^6.12.0",
+    "@xenova/transformers": "^2.17.2",
+    "axios": "^1.6.0",
+    "commander": "^11.1.0",
+    "fastify": "^4.24.0",
+    "ffmpeg-static": "^5.3.0",
+    "handlebars": "^4.7.8",
+    "ical-generator": "^6.0.0",
+    "node-cron": "^3.0.3",
+    "pdfkit": "^0.14.0",
+    "pino": "^8.16.0",
+    "pino-pretty": "^10.2.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "sql.js": "^1.9.0",
+    "whatsapp-web.js": "^1.23.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/node-cron": "^3.0.11",
+    "@types/pdfkit": "^0.13.2",
+    "@types/ws": "^8.18.2",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.55.0",
+    "tsx": "^4.6.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,4 @@
+name,category,purchasePrice,salePrice,stock,minStock,unit,barcode,tags,isService,description
+Savon noir,hygiene,1500,2500,20,5,piece,,sante;beaute,false,Savon noir naturel
+Riz 5kg,alimentation,3000,4500,15,3,sac,,alimentation,false,Riz blanc 5kg
+Cafe,boisson,500,800,50,10,tasse,,boisson,false,Cafe moulu

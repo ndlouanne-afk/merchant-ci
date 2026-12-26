@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent IA CommerÃ§ant â€” GÃ©rez votre boutique avec l'IA</title>
+<style>
+:root { --primary: #1a5f3a; --accent: #f5a623; --bg: #f8faf9; --text: #1a1a1a; --muted: #6b7280; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+header { background: var(--primary); color: white; padding: 60px 0; text-align: center; }
+header h1 { font-size: 2.8rem; margin-bottom: 15px; }
+header p { font-size: 1.3rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+.badge { display: inline-block; background: var(--accent); color: #000; padding: 6px 16px; border-radius: 20px; font-weight: 600; margin: 10px 0; }
+.features { padding: 60px 0; }
+.features h2 { text-align: center; margin-bottom: 40px; font-size: 2rem; color: var(--primary); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+.card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; }
+.card .icon { font-size: 2.5rem; margin-bottom: 15px; }
+.card h3 { margin-bottom: 10px; color: var(--primary); }
+.card p { color: var(--muted); font-size: 0.95rem; }
+.pricing { background: white; padding: 60px 0; }
+.pricing h2 { text-align: center; margin-bottom: 40px; font-size: 2rem; color: var(--primary); }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+.plan { border: 2px solid #e5e7eb; border-radius: 12px; padding: 30px; text-align: center; }
+.plan.featured { border-color: var(--accent); box-shadow: 0 8px 25px rgba(245,166,35,0.3); }
+.plan h3 { font-size: 1.3rem; margin-bottom: 10px; }
+.plan .price { font-size: 2.5rem; font-weight: 700; color: var(--primary); margin: 15px 0; }
+.plan ul { list-style: none; margin: 20px 0; text-align: left; }
+.plan ul li { padding: 8px 0; border-bottom: 1px solid #f3f4f6; }
+.plan ul li::before { content: "âœ… "; }
+.btn { display: inline-block; background: var(--primary); color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 15px; }
+.btn:hover { opacity: 0.9; }
+.testimonials { padding: 60px 0; background: var(--bg); }
+.testimonials h2 { text-align: center; margin-bottom: 40px; font-size: 2rem; color: var(--primary); }
+.testimonial { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 20px; }
+.testimonial .stars { color: var(--accent); margin-bottom: 10px; }
+.testimonial p { font-style: italic; color: var(--muted); }
+.testimonial .author { margin-top: 15px; font-weight: 600; color: var(--primary); }
+footer { background: var(--primary); color: white; padding: 40px 0; text-align: center; }
+footer p { opacity: 0.8; }
+.contact { padding: 60px 0; text-align: center; }
+.contact h2 { font-size: 2rem; color: var(--primary); margin-bottom: 20px; }
+.contact p { color: var(--muted); margin-bottom: 30px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div style="margin-bottom: 20px;">
+      <img src="public/logo.png" alt="merchant.ci logo" style="max-height: 80px; background: white; padding: 10px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+    </div>
+    <span class="badge">ðŸ‡¨ðŸ‡® ConÃ§u pour la CÃ´te d'Ivoire</span>
+    <h1>merchant.ci</h1>
+    <p>Votre assistant intelligent pour gÃ©rer boutique, stock, commandes et rapports â€” directement sur WhatsApp et Telegram. En franÃ§ais, en FCFA.</p>
+    <a href="#pricing" class="btn" style="background: var(--accent); color: #000;">DÃ©couvrir les offres</a>
+  </div>
+</header>
+
+<section class="features">
+  <div class="container">
+    <h2>Pourquoi choisir Agent IA CommerÃ§ant ?</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">ðŸ“Š</div>
+        <h3>Rapports automatiques</h3>
+        <p>Recevez chaque jour un rÃ©sumÃ© de vos ventes, chiffre d'affaires et stock bas â€” sans rien faire.</p>
+      </div>
+      <div class="card">
+        <div class="icon">âš ï¸</div>
+        <h3>Alertes stock bas</h3>
+        <p>Soyez averti avant qu'un produit ne soit Ã©puisÃ©. Plus jamais de client dÃ©Ã§u.</p>
+      </div>
+      <div class="card">
+        <div class="icon">ðŸ“¦</div>
+        <h3>RÃ©approvisionnement auto</h3>
+        <p>Le bot gÃ©nÃ¨re automatiquement les commandes Ã  vos fournisseurs quand le stock est bas.</p>
+      </div>
+      <div class="card">
+        <div class="icon">ðŸ’°</div>
+        <h3>Calcul de marge</h3>
+        <p>Suggestions de prix intelligentes basÃ©es sur vos coÃ»ts et votre marge cible.</p>
+      </div>
+      <div class="card">
+        <div class="icon">ðŸ“±</div>
+        <h3>Commandes WhatsApp</h3>
+        <p>Vos clients commandent directement par message. Vous recevez la commande instantanÃ©ment.</p>
+      </div>
+      <div class="card">
+        <div class="icon">ðŸ’³</div>
+        <h3>Paiement Mobile Money</h3>
+        <p>MTN, Orange, Wave, Moov â€” vos clients paient comme ils veulent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <h2>Nos offres</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Particulier</h3>
+        <div class="price">25 000 FCFA</div>
+        <ul>
+          <li>1 utilisateur</li>
+          <li>Support email</li>
+          <li>Mises Ã  jour 1 an</li>
+          <li>Installation guidÃ©e</li>
+        </ul>
+        <a href="#contact" class="btn">Choisir</a>
+      </div>
+      <div class="plan featured">
+        <h3>Entreprise â­</h3>
+        <div class="price">75 000 FCFA</div>
+        <ul>
+          <li>Jusqu'Ã  5 utilisateurs</li>
+          <li>Support WhatsApp + tÃ©lÃ©phone</li>
+          <li>Mises Ã  jour 2 ans</li>
+          <li>Personnalisation incluse</li>
+          <li>Formation 30 min</li>
+        </ul>
+        <a href="#contact" class="btn" style="background: var(--accent); color: #000;">Choisir</a>
+      </div>
+      <div class="plan">
+        <h3>Entreprise+</h3>
+        <div class="price">150 000 FCFA</div>
+        <ul>
+          <li>Utilisateurs illimitÃ©s</li>
+          <li>Support dÃ©diÃ© 24/7</li>
+          <li>Mises Ã  jour Ã  vie</li>
+          <li>Personnalisation complÃ¨te</li>
+          <li>2 sessions de formation</li>
+        </ul>
+        <a href="#contact" class="btn">Choisir</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <h2>Ce que disent nos clients</h2>
+    <div class="testimonial">
+      <div class="stars">â˜…â˜…â˜…â˜…â˜…</div>
+      <p>"Depuis que j'utilise le bot, je ne perds plus de ventes. Les alertes stock bas m'ont sauvÃ© plusieurs fois. Et le rapport quotidien, c'est top pour savoir oÃ¹ j'en suis."</p>
+      <div class="author">â€” Koffi M., Boutique de quartier, Yopougon</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">â˜…â˜…â˜…â˜…â˜…</div>
+      <p>"Mes clients commandent maintenant par WhatsApp. Plus besoin de prendre les commandes au tÃ©lÃ©phone. Le bot s'en charge et me prÃ©vient."</p>
+      <div class="author">â€” AÃ¯cha T., Restaurant, Cocody</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">â˜…â˜…â˜…â˜…â˜…</div>
+      <p>"Le paiement Mobile Money intÃ©grÃ©, c'est un vrai plus. Mes clients paient sans se dÃ©placer. Je recommande vivement."</p>
+      <div class="author">â€” Yao B., Ã‰picerie, Abobo</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <h2>PrÃªt Ã  dÃ©marrer ?</h2>
+    <p>Contactez-nous sur WhatsApp pour une dÃ©mo gratuite de 15 minutes.</p>
+    <a href="https://wa.me/2250700759687?text=Bonjour%2C%20je%20suis%20intÃ©ressÃ©%20par%20l'Agent%20IA%20CommerÃ§ant" class="btn" style="background: #25d366;">ðŸ’¬ Contacter sur WhatsApp</a>
+    <p style="margin-top: 20px; font-size: 0.9rem; color: var(--muted);">
+      ðŸ“§ support@botcommercant.ci &nbsp;|&nbsp; ðŸ“± +225 07 00 75 96 87
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Â© 2026 Agent IA CommerÃ§ant â€” Tous droits rÃ©servÃ©s</p>
+    <p style="margin-top: 10px; font-size: 0.85rem;">DÃ©veloppÃ© avec â¤ï¸ pour les commerÃ§ants de CÃ´te d'Ivoire ðŸ‡¨ðŸ‡®</p>
+  </div>
+</footer>
+
+</body>
+</html>

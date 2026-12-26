@@ -1,0 +1,11 @@
+export { StockModule } from "./stock/module.js";
+export { OrderModule } from "./orders.js";
+export { ComptabiliteModule } from "./comptabilite.js";
+export { MarketingModule } from "./marketing.js";
+export { PricingModule } from "./pricing.js";
+export { AnalyseModule } from "./analyse.js";
+export { SupportModule } from "./support.js";
+export { ConformiteModule } from "./conformite.js";
+export { OutilsModule } from "./outils.js";
+export { AutomatisationModule } from "./automatisation.js";
+export { NotificationsModule } from "./notifications.js";

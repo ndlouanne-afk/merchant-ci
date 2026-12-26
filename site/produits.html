@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produits — merchant.ci</title>
+  <meta name="description" content="Découvrez tous les produits merchant.ci : maison, accessoires et bien-être." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur entete-interieur">
+      <a href="index.html" class="logo">merchant.ci</a>
+      <nav class="navigation" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="produits.html" class="actif">Produits</a>
+        <a href="apropos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="conteneur">
+        <span class="etiquette">Catalogue</span>
+        <h1 class="titre-section">Tous nos produits</h1>
+        <p class="sous-titre-section">Filtrez par catégorie et ajoutez vos coups de cœur au panier.</p>
+
+        <div class="filtres" role="group" aria-label="Filtrer par catégorie">
+          <button class="filtre actif" data-filtre="tous">Tous</button>
+          <button class="filtre" data-filtre="maison">Maison</button>
+          <button class="filtre" data-filtre="accessoires">Accessoires</button>
+          <button class="filtre" data-filtre="bien-etre">Bien-être</button>
+        </div>
+
+        <div class="grille-produits" id="grille-produits">
+          <article class="carte-produit" data-categorie="maison" data-prix="15000">
+            <div class="produit-visuel" data-couleur="1">Coton</div>
+            <div class="produit-corps">
+              <span class="produit-categorie">Maison</span>
+              <h3 class="produit-nom">Panier en coton bio</h3>
+              <p class="produit-description">Un panier tressé à la main, solide et léger, pour le marché ou le rangement.</p>
+              <div class="produit-pied">
+                <span class="produit-prix">15 000 FCFA</span>
+                <button class="produit-ajout">Commander</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="carte-produit" data-categorie="maison" data-prix="25000">
+            <div class="produit-visuel" data-couleur="2">Laine</div>
+            <div class="produit-corps">
+              <span class="produit-categorie">Maison</span>
+              <h3 class="produit-nom">Plaid en laine douce</h3>
+              <p class="produit-description">Chaud et respirant, tissé en laine naturelle pour les soirées d'hiver.</p>
+              <div class="produit-pied">
+                <span class="produit-prix">25 000 FCFA</span>
+                <button class="produit-ajout">Commander</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="carte-produit" data-categorie="maison" data-prix="12000">
+            <div class="produit-visuel" data-couleur="4">Bois</div>
+            <div class="produit-corps">
+              <span class="produit-categorie">Maison</span>
+              <h3 class="produit-nom">Plateau en bois massif</h3>
+              <p class="produit-description">Un plateau huilé à la main, pour servir le café ou dresser joliment la table.</p>
+              <div class="produit-pied">
+                <span class="produit-prix">12 000 FCFA</span>
+                <button class="produit-ajout">Commander</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="carte-produit" data-categorie="accessoires" data-prix="32000">
+            <div class="produit-visuel" data-couleur="3">Cuir</div>
+            <div class="produit-corps">
+              <span class="produit-categorie">Accessoires</span>
+              <h3 class="produit-nom">Carnet en cuir végétal</h3>
+              <p class="produit-description">Un carnet rechargeable à la couverture souple, idéal pour les notes du quotidien.</p>
+              <div class="produit-pied">
+                <span class="produit-prix">32 000 FCFA</span>
+                <button class="produit-ajout">Commander</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="carte-produit" data-categorie="accessoires" data-prix="8000">
+            <div class="produit-visuel" data-couleur="5">Toile</div>
+            <div class="produit-corps">
+              <span class="produit-categorie">Accessoires</span>
+              <h3 class="produit-nom">Trousse en toile lavée</h3>
+              <p class="produit-description">Compacte et résistante, pour ranger crayons, lunettes ou petits essentiels.</p>
+              <div class="produit-pied">
+                <span class="produit-prix">8 000 FCFA</span>
+                <button class="produit-ajout">Commander</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="carte-produit" data-categorie="bien-etre" data-prix="14000">
+            <div class="produit-visuel" data-couleur="6">Sauge</div>
+            <div class="produit-corps">
+              <span class="produit-categorie">Bien-être</span>
+              <h3 class="produit-nom">Bougie à la sauge</h3>
+              <p class="produit-description">Une bougie de cire végétale au parfum frais et apaisant, 40 h de combustion.</p>
+              <div class="produit-pied">
+                <span class="produit-prix">14 000 FCFA</span>
+                <button class="produit-ajout">Commander</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="carte-produit" data-categorie="bien-etre" data-prix="19000">
+            <div class="produit-visuel" data-couleur="2">Lin</div>
+            <div class="produit-corps">
+              <span class="produit-categorie">Bien-être</span>
+              <h3 class="produit-nom">Coussin de méditation</h3>
+              <p class="produit-description">Rempli de graines de lin, pour une assise confortable et stable.</p>
+              <div class="produit-pied">
+                <span class="produit-prix">19 000 FCFA</span>
+                <button class="produit-ajout">Commander</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt bandeau">
+      <div class="conteneur">
+        <h2 class="titre-section">Vous ne trouvez pas ce que vous cherchez ?</h2>
+        <p>Dites-nous ce que vous aimeriez, nous chercherons pour vous.</p>
+        <a href="contact.html" class="btn btn-principal">Faire une demande</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <div class="pied-grille">
+        <div>
+          <div class="logo">merchant.ci</div>
+          <p>Boutique de produits soigneusement sélectionnés : maison, accessoires et bien-être.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="produits.html">Produits</a></li>
+            <li><a href="apropos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>support@merchant.ci</li>
+            <li>+225 07 00 75 96 87</li>
+            <li>Du lundi au vendredi, 9h–18h</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <span>© <span data-annee>2026</span> merchant.ci — Tous droits réservés.</span>
+        <span>Site vitrine de démonstration</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="panier-bouton" aria-label="Ouvrir le panier">
+    Panier <span class="panier-compteur">0</span>
+  </button>
+  <div class="panier-panneau" aria-live="polite">
+    <h3>Votre panier</h3>
+    <ul class="panier-liste"><li class="panier-vide">Votre panier est vide.</li></ul>
+    <div class="panier-total"><span>Total</span><span class="panier-total-valeur">0 FCFA</span></div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
