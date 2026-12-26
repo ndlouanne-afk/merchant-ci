@@ -208,10 +208,21 @@ program
 program
   .command("serve")
   .description("Démarrer le serveur API HTTP")
-  .option("-p, --port <port>", "Port (défaut: 3000)", "3000")
+  .option("-p, --port <port>", "Port (défaut: PORT, sinon 3000)", process.env.PORT ?? "3000")
   .action(async (opts: { port: string }) => {
     const { startApiServer } = await import("../api/server.js");
-    await startApiServer({ port: Number(opts.port), dbPath: process.env.MERCHANT_DB ?? "merchant.db" });
+    const dbPath = process.env.MERCHANT_DB ?? "merchant.db";
+    // Premier démarrage : créer la configuration pour que le serveur puisse se lancer sans "init" manuel.
+    const setup = new Agent({ dbPath });
+    if (!(await setup.db.config.get())) {
+      await setup.db.config.set(BusinessConfigSchema.parse({
+        id: "default",
+        name: process.env.SHOP_NAME || "Ma Boutique",
+        type: process.env.SHOP_TYPE || "boutique_physique",
+      }));
+    }
+    setup.db.close();
+    await startApiServer({ port: Number(opts.port), dbPath });
   });
 
 program
