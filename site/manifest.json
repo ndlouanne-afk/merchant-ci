@@ -1,0 +1,22 @@
+{
+  "name": "merchant.ci - Agent Commercial",
+  "short_name": "merchant.ci",
+  "description": "Agent IA pour commerçants ivoiriens",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#e94560",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
