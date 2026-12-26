@@ -26,7 +26,7 @@ Résultats cette semaine :
 - X clients contactés automatiquement
 - X alertes stock envoyées
 
-Pour continuer, c'est seulement **5 000 FCFA/mois** (Wave, Orange Money, MTN, Moov).
+Pour continuer, c'est seulement **1 500 FCFA/mois** (Wave, Orange Money, MTN, Moov).
 
 Réponds "CONTINUER" et je t'active l'abonnement.
 
