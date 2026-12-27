@@ -258,6 +258,23 @@ export async function handleChat(
     };
   }
 
+  // ---- abonnement (offre commerciale) ----
+  if (lower.includes("abonnement") || lower.includes("s'abonner") || lower.includes("abonner") || lower.includes("combien") || lower.includes("prix") || lower.includes("tarif")) {
+    const merchantPhone = "+225 07 00 75 96 87";
+    return {
+      reply:
+        `💳 *Abonnement merchant.ci — 1 500 FCFA / mois*\n\n` +
+        `Votre assistant commercial virtuel sur WhatsApp : catalogue, stock, commandes, factures et suivi client.\n\n` +
+        `*Pour vous abonner :*\n` +
+        `MTN : *150*1*1*1500*${merchantPhone}#\n` +
+        `Orange : #144*1500*${merchantPhone}#\n` +
+        `Wave : ouvrez l'app Wave → Payer → ${merchantPhone}\n` +
+        `Moov : *155*1500*${merchantPhone}#\n\n` +
+        `Indiquez "ABONNEMENT" lors du transfert. Votre bot est activé dès confirmation du paiement.` +
+        `\n\nBesoin d'aide ? Écrivez *bonjour*.`,
+    };
+  }
+
   // ---- fallback ----
   return {
     reply: `J'ai bien reçu votre message, *${name}* : "${rawMessage}". Tapez *aide* pour voir les options, ou proposez un prix / commandez un produit.`,
