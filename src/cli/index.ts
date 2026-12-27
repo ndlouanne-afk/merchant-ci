@@ -11,6 +11,7 @@ import { SupportModule } from "../modules/support.js";
 import { ConformiteModule } from "../modules/conformite.js";
 import { OutilsModule } from "../modules/outils.js";
 import { AutomatisationModule } from "../modules/automatisation.js";
+import { AbonnementModule } from "../modules/abonnement.js";
 import { parseCsv, toCsv, validateRow, CSV_HEADER } from "../utils/csv.js";
 
 function buildAgent(dbPath: string, tenantId?: string): Agent {
@@ -25,6 +26,7 @@ function buildAgent(dbPath: string, tenantId?: string): Agent {
   agent.use(new ConformiteModule());
   agent.use(new OutilsModule());
   agent.use(new AutomatisationModule());
+  agent.use(new AbonnementModule());
   return agent;
 }
 

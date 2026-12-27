@@ -9,6 +9,7 @@ import { SupportModule } from "./modules/support.js";
 import { ConformiteModule } from "./modules/conformite.js";
 import { OutilsModule } from "./modules/outils.js";
 import { NotificationsModule } from "./modules/notifications.js";
+import { AbonnementModule } from "./modules/abonnement.js";
 import { AutomatisationModule } from "./modules/automatisation.js";
 import { WhatsAppWebAdapter } from "./adapters/whatsapp-web.js";
 import { isVoiceMessage, handleVoiceMessage } from "./modules/voice.js";
@@ -32,6 +33,7 @@ async function startWhatsAppBot() {
   agent.use(new OutilsModule());
   agent.use(new AutomatisationModule());
   agent.use(new NotificationsModule());
+  agent.use(new AbonnementModule());
 
   await agent.bootstrap();
 
@@ -73,6 +75,20 @@ async function startWhatsAppBot() {
           return true;
         } catch (err) {
           console.error("Erreur envoi notification WhatsApp:", err);
+          return false;
+        }
+      });
+    }
+    // Rappels essai / restriction à J+30 partagent le même expéditeur
+    const abonnement = agent.getModuleSync<any>("abonnement");
+    if (abonnement?.setWhatsAppSender) {
+      abonnement.setWhatsAppSender(async (to: string, message: string) => {
+        try {
+          const chatId = to.includes("@") ? to : `${to}@c.us`;
+          await client.sendMessage(chatId, message);
+          return true;
+        } catch (err) {
+          console.error("Erreur envoi rappel abonnement:", err);
           return false;
         }
       });

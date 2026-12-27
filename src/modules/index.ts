@@ -9,3 +9,4 @@ export { ConformiteModule } from "./conformite.js";
 export { OutilsModule } from "./outils.js";
 export { AutomatisationModule } from "./automatisation.js";
 export { NotificationsModule } from "./notifications.js";
+export { AbonnementModule } from "./abonnement.js";

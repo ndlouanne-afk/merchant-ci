@@ -1,4 +1,4 @@
-﻿import { type FastifyInstance } from "fastify";
+﻿import { type FastifyInstance, type FastifyRequest } from "fastify";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Agent } from "../core/agent.js";
@@ -12,6 +12,7 @@ import { ConformiteModule } from "../modules/conformite.js";
 import { OutilsModule } from "../modules/outils.js";
 import { AutomatisationModule } from "../modules/automatisation.js";
 import { NotificationsModule } from "../modules/notifications.js";
+import { AbonnementModule } from "../modules/abonnement.js";
 import { OrderModule } from "../modules/orders.js";
 
 interface ApiOptions {
@@ -32,6 +33,7 @@ export async function startApiServer(options: ApiOptions = {}): Promise<FastifyI
   agent.use(new OutilsModule());
   agent.use(new AutomatisationModule());
   agent.use(new NotificationsModule());
+  agent.use(new AbonnementModule());
   await agent.bootstrap();
 
   const app = (await import("fastify")).default({ logger: { level: "info" } });
@@ -136,6 +138,109 @@ export async function startApiServer(options: ApiOptions = {}): Promise<FastifyI
     const summary = await agent.getModuleSync<OrderModule>("orders")?.getDailySummary(today);
     const caisse = await compta.getDailyPrendreCharge(today);
     return { ...summary, caisse };
+  });
+
+  // Endpoint activité globale : commandes, paiements, abonnements, WhatsApp
+  // Query optionnelle ?date=YYYY-MM-DD pour suivre l'activité d'un jour précis
+  app.get("/api/activity", async (request: FastifyRequest<{ Querystring: { date?: string; tenantId?: string } }>) => {
+    const orders = agent.getModuleSync<OrderModule>("orders");
+    const compta = agent.getModuleSync<ComptabiliteModule>("comptabilite");
+    const now = new Date();
+
+    // Filtrage par date optionnelle (suivi quotidien d'activité)
+    let startDay: Date | null = null;
+    let endDay: Date | null = null;
+    if (request.query.date) {
+      const parsed = new Date(request.query.date as string);
+      if (!isNaN(parsed.getTime())) {
+        startDay = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+        endDay = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate() + 1);
+      }
+    }
+
+    // Période de requête : jour précis si date fournie, sinon 7 derniers jours
+    let periodStart: Date, periodEnd: Date;
+    if (startDay && endDay) {
+      periodStart = startDay;
+      periodEnd = endDay;
+    } else {
+      periodStart = new Date(now);
+      periodStart.setDate(periodStart.getDate() - 7);
+      periodEnd = now;
+    }
+
+    // Toutes les commandes de la période
+    let allOrders: any[] = [];
+    try {
+      allOrders = await orders?.getOrdersByDateRange?.(periodStart, periodEnd) ?? [];
+    } catch {
+      allOrders = [];
+    }
+
+    // Synthèse des paiements
+    const paymentSummary = {
+      pending: allOrders.filter((o: any) => o.paymentStatus === "pending").length,
+      paid: allOrders.filter((o: any) => o.paymentStatus === "paid").length,
+      cancelled: allOrders.filter((o: any) => o.status === "cancelled").length,
+      totalRevenue: allOrders.reduce((sum: number, o: any) => sum + (o.total ?? 0), 0),
+    };
+
+    // Flux de trésorerie de la période (caisse du jour si date fournie)
+    let cashFlow = { income: 0, expense: 0, balance: 0 };
+    try {
+      if (startDay && endDay) {
+        const dayFlow = await compta?.getCashFlowBetween?.(startDay, endDay);
+        if (dayFlow) cashFlow = dayFlow;
+      } else {
+        const balance = await compta?.getCashBalance?.();
+        cashFlow = { income: 0, expense: 0, balance: balance ?? 0 };
+      }
+    } catch {
+      // keep defaults
+    }
+
+    // Données d'abonnement (via module abonnement)
+    let subscriptionInfo = null;
+    try {
+      const sub = agent.getModuleSync<any>("abonnement");
+      const tid = (request.query as { tenantId?: string }).tenantId ?? agent.tenantIdValue ?? "default";
+      if (sub) {
+        subscriptionInfo = await sub.getStatus(tid);
+      } else {
+        const subscriptionText = `💳 *Abonnement merchant.ci — 1 500 FCFA / mois*\n\nVotre assistant commercial virtuel sur WhatsApp : catalogue, stock, commandes, factures et suivi client.\n\n*Pour vous abonner :*\nMTN : *150*1*1*1500*${process.env.MERCHANT_PHONE ?? "+225 07 00 75 96 87"}#\nOrange : #144*1500*${process.env.MERCHANT_PHONE ?? "+225 07 00 75 96 87"}#\nWave : ouvrez l'app Wave → Payer → ${process.env.MERCHANT_PHONE ?? "+225 07 00 75 96 87"}\nMoov : *155*1500*${process.env.MERCHANT_PHONE ?? "+225 07 00 75 96 87"}#\n\nIndiquez "ABONNEMENT" lors du transfert. Votre bot est activé dès confirmation du paiement.\n\nBesoin d'aide ? Écrivez *bonjour*.`;
+        subscriptionInfo = { enabled: true, priceFCFA: 1500, setupInstructions: subscriptionText };
+      }
+    } catch {
+      subscriptionInfo = { enabled: false };
+    }
+
+    // Activité WhatsApp (via notifications module si disponible)
+    let whatsappActivity = { messagesSent: 0, lastMessage: null };
+    try {
+      const notif = agent.getModuleSync<any>("notifications");
+      if (notif?.ctx?.logger) {
+        whatsappActivity = { messagesSent: 0, lastMessage: null };
+      }
+    } catch {
+      // keep defaults
+    }
+
+    return {
+      date: startDay ? startDay.toISOString().slice(0, 10) : null,
+      recentOrders: allOrders.map((o: any) => ({
+        id: o.id,
+        customerName: o.customerName,
+        total: o.total,
+        paymentStatus: o.paymentStatus,
+        status: o.status,
+        createdAt: o.createdAt,
+      })).slice(0, 20),
+      paymentSummary,
+      cashFlow,
+      subscription: subscriptionInfo,
+      whatsappActivity,
+      generatedAt: now.toISOString(),
+    };
   });
 
   // Assistant IA Chat Endpoint pour le site web (avec nom du client, logo et réponses automatiques)

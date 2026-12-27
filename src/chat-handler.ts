@@ -84,6 +84,19 @@ export async function handleChat(
   const stock = agent.getModuleSync<any>("stock");
   const orders = agent.getModuleSync<any>("orders");
   const pricing = agent.getModuleSync<any>("pricing");
+  const abonnement = agent.getModuleSync<any>("abonnement");
+
+  // ---- abonnement check: initiate trial on first message, enforce lock if expired ----
+  await abonnement.onFirstMessage(tid, customerName);
+  const subStatus = await abonnement.getStatus(tid);
+  if (subStatus.locked) {
+    return {
+      reply: `⚠️ *Votre essai gratuit est terminé.*\n\nVotre bot est en lecture seule. Pour continuer à passer des commandes, veuillez souscrire à l'abonnement : *1 500 FCFA / mois*.\n\n` +
+        `MTN : *150*1*1*1500*+225 07 00 75 96 87#\n` +
+        `Orange : #144*1500*+225 07 00 75 96 87#\n` +
+        `Indiquez *ABONNEMENT* après le transfert.`,
+    };
+  }
 
   const products: Product[] = (await stock?.listProducts?.(undefined, tid)) ?? [];
 
