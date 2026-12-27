@@ -74,8 +74,8 @@ export class OrderModule implements Module {
     return this.ctx.db.orders.findById(id, this.tenantId);
   }
 
-  async listOrders(filters?: OrderFilters): Promise<Order[]> {
-    return this.ctx.db.orders.findAll(filters, this.tenantId);
+  async listOrders(filters?: OrderFilters, tenantId?: string): Promise<Order[]> {
+    return this.ctx.db.orders.findAll(filters, tenantId ?? this.tenantId);
   }
 
   async updateOrderStatus(id: string, status: Order["status"]): Promise<Order | null> {
@@ -102,13 +102,14 @@ export class OrderModule implements Module {
     return updated;
   }
 
-  async markOrderPaid(id: string, method?: PaymentMethod): Promise<Order | null> {
-    const order = await this.ctx.db.orders.findById(id, this.tenantId);
+  async markOrderPaid(id: string, method?: PaymentMethod, tenantId?: string): Promise<Order | null> {
+    const t = tenantId ?? this.tenantId;
+    const order = await this.ctx.db.orders.findById(id, t);
     if (!order) return null;
     const updated = await this.ctx.db.orders.update(id, {
       paymentStatus: "paid",
       paymentMethod: method ?? order.paymentMethod,
-    }, this.tenantId);
+    }, t);
     if (updated) {
       this.ctx.events.emit(BusinessEvents.ORDER_PAID, updated);
       this.ctx.events.emit("cashflow:income", {

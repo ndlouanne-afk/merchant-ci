@@ -214,18 +214,37 @@ export async function handleChat(
     }
   }
 
+  // ---- payment confirmation (client paid) ----
+  if (lower.includes("confirme") || lower.includes("recu") || lower.match(/^paye\s+\S+/)) {
+    const refMatch = text.match(/(CMD-\d+-[a-f0-9]+)/i);
+    if (refMatch) {
+      const ref = refMatch[1];
+      try {
+        const updated = await orders?.markOrderPaid?.(ref, undefined, tid);
+        if (updated) {
+          return { reply: `✅ Paiement confirmé pour la commande *${ref}* (${updated.total} FCFA). Merci *${name}* !`, orderId: ref };
+        }
+      } catch {
+        // fall through
+      }
+      return { reply: `❌ Impossible de confirmer le paiement de *${ref}*. Vérifiez la référence.` };
+    }
+  }
+
   // ---- payment instructions ----
   if (lower.includes("paiement") || lower.includes("payer") || lower.includes("paye")) {
     let pending: any[] = [];
     try {
-      pending = (await orders?.listOrders?.({ paymentStatus: "pending" })) ?? [];
+      pending = (await orders?.listOrders?.({ paymentStatus: "pending" }, tid)) ?? [];
     } catch {
       pending = [];
     }
-    if (pending.length === 0) {
+    // filter to this customer's pending orders in a shared bot context
+    const mine = pending.filter((o: any) => !o.customerName || o.customerName === name);
+    if (mine.length === 0) {
       return { reply: `Aucune commande en attente de paiement, *${name}*. Commandez d'abord un produit.` };
     }
-    const last = pending[pending.length - 1];
+    const last = mine[mine.length - 1];
     const merchantPhone = "+225 07 00 75 96 87";
     return {
       reply:
