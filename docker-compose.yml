@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  merchant-ci:
+    build: .
+    container_name: merchant-ci-service
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./merchant.db:/app/merchant.db
+      - ./.wwebjs_auth:/app/.wwebjs_auth
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
