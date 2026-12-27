@@ -44,7 +44,7 @@ async function startWhatsAppBot() {
 
   const client = new Client({
     authStrategy: new LocalAuth({ clientId: "merchant-ci-bot" }),
-    puppeteer: { headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"], executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" },
+    puppeteer: { headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"], executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || (process.platform === "win32" ? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" : undefined) },
   });
 
   client.on("qr", async (qr: string) => {
