@@ -1,5 +1,6 @@
 ﻿import { type FastifyInstance, type FastifyRequest } from "fastify";
 import path from "node:path";
+import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Agent } from "../core/agent.js";
 import { StockModule } from "../modules/stock/module.js";
@@ -322,6 +323,47 @@ export async function startApiServer(options: ApiOptions = {}): Promise<FastifyI
       owner: body.owner,
       currency: body.currency ?? "FCFA",
       createdAt: new Date().toISOString(),
+    };
+  });
+
+  app.get("/api/qr", async (request, reply) => {
+    const qrPath = path.resolve("qr-code-merchant-ci.png");
+    try {
+      if (fs.existsSync(qrPath)) {
+        const stream = fs.createReadStream(qrPath);
+        reply.type("image/png");
+        return reply.send(stream);
+      }
+      return reply.code(404).send({ error: "QR code not generated yet." });
+    } catch (e) {
+      return reply.code(500).send({ error: "Could not read QR code" });
+    }
+  });
+
+  app.get("/api/supervision", async () => {
+    const compta = agent.getModuleSync<ComptabiliteModule>("comptabilite");
+    const stock = agent.getModuleSync<StockModule>("stock");
+    const balance = await compta?.getCashBalance?.() ?? 0;
+    const stockVal = await stock?.getStockValue?.() ?? 0;
+    const ordersSummary = await agent.getModuleSync<OrderModule>("orders")?.getDailySummary?.(new Date()) ?? {};
+
+    const sessionDir = path.resolve(".wwebjs_auth");
+    const sessionExists = fs.existsSync(sessionDir) && fs.readdirSync(sessionDir).length > 0;
+
+    return {
+      bot: {
+        status: sessionExists ? "active" : (fs.existsSync(path.resolve("qr-code-merchant-ci.png")) ? "waiting_scan" : "stopped"),
+        hasQr: fs.existsSync(path.resolve("qr-code-merchant-ci.png")),
+        platform: "WhatsApp",
+        phone: "+225 07 00 75 96 87"
+      },
+      finances: {
+        cashBalance: balance,
+        stockValue: stockVal,
+        todaySales: ordersSummary.totalRevenue ?? 0,
+        currency: "FCFA"
+      },
+      generatedAt: new Date().toISOString()
     };
   });
 

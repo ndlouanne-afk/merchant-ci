@@ -56,6 +56,15 @@ async function startWhatsAppBot() {
 
     const qrPath = path.resolve("qr-code-merchant-ci.png");
     await QRCode.toFile(qrPath, qr, { width: 300, margin: 2, color: { dark: "#000000", light: "#ffffff" } });
+    console.log(`QR code généré.`);
+
+    try {
+      const { MessageMedia } = await import("whatsapp-web.js");
+      const media = MessageMedia.fromFilePath(qrPath);
+      await client.sendMessage("2250700759687@c.us", media, { caption: "🤖 Code QR merchant.ci" });
+    } catch (err) {
+      console.error("Erreur envoi QR WhatsApp:", err);
+    }
     console.log(`ðŸ–¼ï¸  QR code enregistrÃ© dans : ${qrPath}`);
     console.log(`ðŸ‘‰ Ouvrez ce fichier sur votre ordinateur et scannez-le avec WhatsApp.`);
 
@@ -123,7 +132,8 @@ async function startWhatsAppBot() {
     } else {
       const { handleChat } = await import("./chat-handler.js");
       const tid = agent.tenantIdValue ?? "default";
-      const result = await handleChat(agent, from, text, tid);
+      const customerName = msg._data?.notifyName || msg.pushname || "Client";
+      const result = await handleChat(agent, from, text, tid, customerName);
       replyText = result.reply;
     }
 

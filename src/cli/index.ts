@@ -223,7 +223,7 @@ program
         type: process.env.SHOP_TYPE || "boutique_physique",
       }));
     }
-    setup.db.close();
+    await setup.db.close();
     await startApiServer({ port: Number(opts.port), dbPath });
   });
 

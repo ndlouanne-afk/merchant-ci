@@ -115,6 +115,10 @@
       <span class="icon">🛒</span>
       <span>Commandes</span>
     </button>
+    <button data-tab="supervision" onclick="switchTab('supervision')">
+      <span class="icon">🛡️</span>
+      <span>Supervision</span>
+    </button>
     <button data-tab="settings" onclick="switchTab('settings')">
       <span class="icon">⚙️</span>
       <span>Paramètres</span>
@@ -206,7 +210,56 @@
       if (tab === 'dashboard') loadDashboard();
       else if (tab === 'products') loadProducts();
       else if (tab === 'orders') loadOrders();
+      else if (tab === 'supervision') loadSupervision();
       else if (tab === 'settings') loadSettings();
+    }
+
+    async function loadSupervision() {
+      const app = document.getElementById('app');
+      app.innerHTML = '<div style="text-align:center;padding:40px;color:#64748b;">Chargement de la supervision...</div>';
+
+      let data = { bot: { status: 'unknown', hasQr: false }, finances: { cashBalance: 0, stockValue: 0, todaySales: 0 } };
+      try {
+        const res = await fetch('/api/supervision');
+        if (res.ok) data = await res.json();
+      } catch (e) { /* offline */ }
+
+      app.innerHTML = `
+        <div class="card">
+          <h3>🤖 État du Bot WhatsApp</h3>
+          <p style="margin-bottom:8px;font-size:13px;">Statut : <strong>${data.bot.status === 'active' ? '🟢 Actif et connecté' : '🟠 En attente de scan / Arrêté'}</strong></p>
+          <p style="margin-bottom:12px;font-size:13px;">Numéro : ${data.bot.phone}</p>
+          ${data.bot.hasQr ? `
+            <div style="text-align:center;margin-top:10px;">
+              <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Scannez ce QR code avec votre WhatsApp :</p>
+              <img src="/api/qr?t=${Date.now()}" alt="QR Code WhatsApp" style="max-width:250px;border:1px solid var(--border);border-radius:8px;" />
+            </div>
+          ` : '<p style="font-size:12px;color:var(--success);">✅ Le bot est connecté ou aucun QR code actif.</p>'}
+        </div>
+
+        <div class="card">
+          <h3>💰 Supervision des Finances</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+            <div style="background:var(--bg);padding:12px;border-radius:8px;text-align:center;">
+              <div style="font-size:18px;font-weight:700;color:var(--primary);">${formatFCFA(data.finances.cashBalance)}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:4px;">Solde Caisse</div>
+            </div>
+            <div style="background:var(--bg);padding:12px;border-radius:8px;text-align:center;">
+              <div style="font-size:18px;font-weight:700;color:var(--success);">${formatFCFA(data.finances.todaySales)}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:4px;">Ventes du jour</div>
+            </div>
+          </div>
+          <div style="margin-top:10px;background:var(--bg);padding:12px;border-radius:8px;text-align:center;">
+            <div style="font-size:18px;font-weight:700;color:var(--accent);">${formatFCFA(data.finances.stockValue)}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">Valeur totale du stock</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>⚙️ Actions de maintenance</h3>
+          <button class="btn btn-primary" onclick="showToast('Actualisation...'); loadSupervision();" style="margin-bottom:8px;">Actualiser l'état</button>
+        </div>
+      `;
     }
 
     // ---- Dashboard ----

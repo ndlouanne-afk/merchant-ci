@@ -72,9 +72,10 @@ function parseQuantity(text: string): number {
 
 export async function handleChat(
   agent: Agent,
-  customerName: string,
+  senderJid: string,
   rawMessage: string,
   tenantId?: string,
+  customerName?: string,
 ): Promise<ChatResult> {
   const tid = tenantId ?? agent.tenantIdValue ?? "default";
   const name = (customerName || "Client").trim();
@@ -87,8 +88,11 @@ export async function handleChat(
   const abonnement = agent.getModuleSync<any>("abonnement");
 
   // ---- abonnement check: initiate trial on first message, enforce lock if expired ----
-  await abonnement.onFirstMessage(tid, customerName);
+  await abonnement.onFirstMessage(tid, senderJid);
   const subStatus = await abonnement.getStatus(tid);
+
+  const isMerchant = senderJid === subStatus.merchantJid || senderJid.includes(subStatus.merchantJid || "NEVER_MATCH");
+
   if (subStatus.locked) {
     return {
       reply: `⚠️ *Votre essai gratuit est terminé.*\n\nVotre bot est en lecture seule. Pour continuer à passer des commandes, veuillez souscrire à l'abonnement : *1 500 FCFA / mois*.\n\n` +
@@ -96,6 +100,39 @@ export async function handleChat(
         `Orange : #144*1500*+225 07 00 75 96 87#\n` +
         `Indiquez *ABONNEMENT* après le transfert.`,
     };
+  }
+
+  // ---- Merchant Onboarding / Configuration ----
+  if (isMerchant && (lower.startsWith("type") || lower.includes("configurer"))) {
+    const types = ["boutique_physique", "ecommerce", "marche", "food_truck", "salon_coiffure", "garage", "restaurant", "service", "autre"];
+    const typeMatch = types.find(t => lower.includes(t));
+
+    if (typeMatch) {
+      await agent.db.config.set({ type: typeMatch as any }, tid);
+      return {
+        reply: `✅ *Configuration mise à jour !*\n\nVotre type de commerce est maintenant défini sur : *${typeMatch.replace("_", " ")}*.\n\nVotre assistant est prêt à accueillir vos clients. Tapez *aide* pour voir ce que je peux faire.`,
+      };
+    }
+
+    return {
+      reply: `🛠️ *Configuration de votre commerce*\n\nQuel est votre type d'activité ? Répondez avec l'un des mots-clés suivants :\n\n` +
+        types.map(t => `• *TYPE ${t}*`).join("\n") +
+        `\n\nExemple : "TYPE restaurant"`,
+    };
+  }
+
+  // ---- Client purchase verification (access control) ----
+  // Only allow customers who have purchased from a subscribed merchant to interact
+  // Exception: ABONNEMENT keyword is always allowed, and the MERCHANT is always allowed
+  const isAbonnementKeyword = lower.includes("abonnement");
+  if (!isAbonnementKeyword && !isMerchant) {
+    const customerOrders = await orders.findAll({ customerName: name }, tid);
+    const hasPurchased = customerOrders.length > 0;
+    if (!hasPurchased) {
+      return {
+        reply: `⚠️ *Accès restreint*\n\nVous ne pouvez interagir avec ce bot que si vous avez déjà acheté des produits chez un commerçant qui s'est abonné à merchant.ci.\n\nSi vous êtes un nouveau client, demandez au commerçant de s'abonner d'abord, ou tapez *ABONNEMENT* pour souscrire directement.`,
+      };
+    }
   }
 
   const products: Product[] = (await stock?.listProducts?.(undefined, tid)) ?? [];

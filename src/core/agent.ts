@@ -111,7 +111,7 @@ export class Agent {
     for (const module of this.modules) {
       if (module.destroy) await module.destroy();
     }
-    this.dbInstance.close();
+    await this.dbInstance.close();
     this.initialized = false;
     this.loggerInstance.info("Agent shutdown complete");
   }

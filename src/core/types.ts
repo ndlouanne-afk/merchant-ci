@@ -250,6 +250,7 @@ export interface OrderFilters {
   status?: Order["status"];
   paymentStatus?: Order["paymentStatus"];
   customerId?: string;
+  customerName?: string;
   dateFrom?: Date;
   dateTo?: Date;
 }

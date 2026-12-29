@@ -4,6 +4,8 @@ import fs from "fs";
 import path from "path";
 import { execFileSync } from "node:child_process";
 import type { Agent } from "../core/agent.js";
+import * as wwj from "whatsapp-web.js";
+const MessageMedia: any = (wwj as any).default?.MessageMedia ?? (wwj as any).MessageMedia;
 
 const TMP_DIR = path.resolve("tmp");
 fs.mkdirSync(TMP_DIR, { recursive: true });
@@ -12,7 +14,7 @@ let whisper: any = null;
 
 async function getWhisper() {
   if (!whisper) {
-    whisper = await pipeline("automatic-speech-recognition", "Xenova/whisper-tiny");
+    whisper = await pipeline("automatic-speech-recognition", "Xenova/whisper-base");
   }
   return whisper;
 }
@@ -37,7 +39,7 @@ export async function transcribeAudio(pcmBuffer: Buffer): Promise<string> {
 
 export function synthesizeSpeech(text: string, outPath: string): void {
   // Windows System.Speech.Synthesis via PowerShell
-  const safeText = text.replace(/'/g, "''");
+  const safeText = String(text).replace(/'/g, "''");
   const psScript = `
 Add-Type -AssemblyName System.Speech
 $synth = New-Object System.Speech.Synthesis.SpeechSynthesizer
@@ -62,9 +64,14 @@ export async function handleVoiceMessage(msg: any, agent: Agent, client: any): P
     const rawPath = path.join(TMP_DIR, `voice-${Date.now()}.f32`);
     fs.writeFileSync(audioPath, Buffer.from(media.data, "base64"));
 
-    // Convertir en PCM float 16 kHz mono (f32le) pour Whisper — données brutes,
-    // pas de fichier WAV (évite le besoin d'AudioContext).
-    execFileSync(ffmpeg as unknown as string, ["-y", "-i", audioPath, "-ar", "16000", "-ac", "1", "-f", "f32le", rawPath], { stdio: "pipe" });
+    // Conversion ffmpeg avec gestion d'erreur
+    try {
+      execFileSync(ffmpeg as unknown as string, ["-y", "-i", audioPath, "-ar", "16000", "-ac", "1", "-f", "f32le", rawPath], { stdio: "pipe" });
+    } catch (err) {
+      console.error("Erreur ffmpeg:", err);
+      await client.sendMessage(msg.from, "Erreur de conversion audio. Veuillez réessayer.");
+      return;
+    }
 
     const pcmBuffer = fs.readFileSync(rawPath);
     const text = await transcribeAudio(pcmBuffer);
@@ -87,12 +94,8 @@ export async function handleVoiceMessage(msg: any, agent: Agent, client: any): P
     const ttsPath = path.join(TMP_DIR, `reply-${Date.now()}.wav`);
     synthesizeSpeech(result.reply, ttsPath);
 
-    await client.sendMessage(msg.from, {
-      media: fs.readFileSync(ttsPath, "base64"),
-      mimetype: "audio/wav",
-      fileName: "reply.wav",
-      caption: result.reply,
-    });
+    const mediaOut = new MessageMedia("audio/wav", fs.readFileSync(ttsPath, "base64"), "reply.wav");
+    await client.sendMessage(msg.from, mediaOut, { caption: result.reply });
 
     // Nettoyage des fichiers temporaires
     for (const f of [audioPath, rawPath, ttsPath]) {

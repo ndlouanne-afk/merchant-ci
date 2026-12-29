@@ -8,6 +8,7 @@ import type {
 import type { StockMovement, StockAlert, Supplier, PurchaseOrder } from "../modules/stock/types.js";
 import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { promises as fsPromises } from "node:fs";
 import path from "node:path";
 
 type SqlJsDatabase = import("sql.js").SqlJsDatabase;
@@ -50,16 +51,24 @@ export class SQLiteDatabase {
       }
       this.db = new SQL.Database(buffer);
       this.db.exec("PRAGMA foreign_keys = ON");
-      this.migrateTables();
+      await this.migrateTables();
       this.createTables();
     })();
     return this.initializing;
   }
 
-  private persist(): void {
-    if (!this.db) return;
-    if (this.filePath === ":memory:") return;
-    writeFileSync(this.filePath, Buffer.from(this.db.export()));
+  private async persist(): Promise<boolean> {
+    if (!this.db) return false;
+    if (this.filePath === ":memory:") return true;
+    try {
+      const data = Buffer.from(this.db.export());
+      writeFileSync(this.filePath, data);
+      // Vérifier que le fichier a été écrit avec succès
+      await fsPromises.access(this.filePath);
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
 
   private execRows(sql: string, params: unknown[] = []): Record<string, unknown>[] {
@@ -267,7 +276,7 @@ export class SQLiteDatabase {
     `);
   }
 
-  private migrateTables(): void {
+  private async migrateTables(): Promise<void> {
     const db = this.db!;
     const tables = [
       "products", "stock_movements", "stock_alerts", "suppliers",
@@ -300,7 +309,7 @@ export class SQLiteDatabase {
       db.exec("INSERT INTO settings (key, tenant_id, value) SELECT key, 'default', value FROM settings_old");
       db.exec("DROP TABLE settings_old");
     }
-    this.persist();
+    await this.persist();
   }
 
   private parseRow<T>(row: Record<string, unknown>): T {
@@ -340,7 +349,7 @@ export class SQLiteDatabase {
           product.stock, product.minStock, product.unit, product.barcode ?? null, JSON.stringify(product.tags),
           product.isService ? 1 : 0, now, now
         ]);
-        this.persist();
+        await this.persist();
         const created = await this.products.findById(id, tenantId);
         if (!created) throw new Error("Failed to create product");
         return created;
@@ -376,13 +385,13 @@ export class SQLiteDatabase {
           updated.stock, updated.minStock, updated.unit, updated.barcode ?? null, JSON.stringify(updated.tags),
           updated.isService ? 1 : 0, new Date().toISOString(), id, tenantId
         ]);
-        this.persist();
+        await this.persist();
         return this.products.findById(id, tenantId);
       },
       delete: async (id, tenantId = DEFAULT_TENANT_ID) => {
         await this.ensureInitialized();
         const result = this.db!.prepare("DELETE FROM products WHERE id = ? AND tenant_id = ?").run([id, tenantId]);
-        this.persist();
+        await this.persist();
         return result.changes > 0;
       },
       getLowStock: async (tenantId = DEFAULT_TENANT_ID) => {
@@ -409,13 +418,13 @@ export class SQLiteDatabase {
           updated.stock, updated.minStock, updated.unit, updated.barcode ?? null, JSON.stringify(updated.tags),
           updated.isService ? 1 : 0, new Date().toISOString(), id, tenantId
         ]);
-        this.persist();
+        await this.persist();
         return this.products.findById(id, tenantId);
       },
       deleteProduct: async (id, tenantId = DEFAULT_TENANT_ID) => {
         await this.ensureInitialized();
         const result = this.db!.prepare("DELETE FROM products WHERE id = ? AND tenant_id = ?").run([id, tenantId]);
-        this.persist();
+        await this.persist();
         return result.changes > 0;
       },
       getMovements: async (productId, limit = 100, tenantId = DEFAULT_TENANT_ID) => {
@@ -448,7 +457,7 @@ export class SQLiteDatabase {
           movement.totalCost ?? null, movement.reason ?? null, movement.referenceId ?? null,
           movement.referenceType ?? null, movement.performedBy ?? null, movement.notes ?? null, now
         ]);
-        this.persist();
+        await this.persist();
         return { ...movement, id, createdAt: new Date(now) };
       },
       getAlerts: async (acknowledged, tenantId = DEFAULT_TENANT_ID) => {
@@ -478,7 +487,7 @@ export class SQLiteDatabase {
           alert.acknowledged ? 1 : 0, alert.acknowledgedBy ?? null,
           alert.acknowledgedAt?.toISOString() ?? null, now
         ]);
-        this.persist();
+        await this.persist();
         return { ...alert, id, createdAt: new Date(now) };
       },
       acknowledgeAlert: async (id, acknowledgedBy, tenantId = DEFAULT_TENANT_ID) => {
@@ -488,7 +497,7 @@ export class SQLiteDatabase {
         const updatedAt = new Date().toISOString();
         this.db!.prepare("UPDATE stock_alerts SET acknowledged = 1, acknowledged_by = ?, acknowledged_at = ? WHERE id = ? AND tenant_id = ?")
           .run([acknowledgedBy, updatedAt, id, tenantId]);
-        this.persist();
+        await this.persist();
         const row = this.execRow("SELECT * FROM stock_alerts WHERE id = ? AND tenant_id = ?", [id, tenantId]);
         return row ? this.parseRow<StockAlert>(row) : null;
       },
@@ -521,7 +530,7 @@ export class SQLiteDatabase {
           supplier.address ?? null, supplier.city ?? null, supplier.paymentTerms ?? null, supplier.notes ?? null,
           supplier.isActive ? 1 : 0, now, now
         ]);
-        this.persist();
+        await this.persist();
         return { ...supplier, id, createdAt: new Date(now), updatedAt: new Date(now) };
       },
       updateSupplier: async (id, data, tenantId = DEFAULT_TENANT_ID) => {
@@ -538,13 +547,13 @@ export class SQLiteDatabase {
           updated.city ?? null, updated.paymentTerms ?? null, updated.notes ?? null, updated.isActive ? 1 : 0,
           new Date().toISOString(), id, tenantId
         ]);
-        this.persist();
+        await this.persist();
         return this.products.getSuppliers(tenantId).then((list) => list.find((s) => s.id === id) ?? null);
       },
       deleteSupplier: async (id, tenantId = DEFAULT_TENANT_ID) => {
         await this.ensureInitialized();
         const result = this.db!.prepare("DELETE FROM suppliers WHERE id = ? AND tenant_id = ?").run([id, tenantId]);
-        this.persist();
+        await this.persist();
         return result.changes > 0;
       },
       getPurchaseOrders: async (tenantId = DEFAULT_TENANT_ID) => {
@@ -572,7 +581,7 @@ export class SQLiteDatabase {
           po.total, po.status, po.expectedDate?.toISOString() ?? null, po.receivedDate?.toISOString() ?? null,
           po.notes ?? null, now, now
         ]);
-        this.persist();
+        await this.persist();
         return { ...po, id, createdAt: new Date(now), updatedAt: new Date(now) };
       },
       updatePurchaseOrder: async (id, data, tenantId = DEFAULT_TENANT_ID) => {
@@ -589,7 +598,7 @@ export class SQLiteDatabase {
           updated.shipping, updated.total, updated.status, updated.expectedDate?.toISOString() ?? null,
           updated.receivedDate?.toISOString() ?? null, updated.notes ?? null, new Date().toISOString(), id, tenantId
         ]);
-        this.persist();
+        await this.persist();
         return this.products.getPurchaseOrders(tenantId).then((list) => list.find((p) => p.id === id) ?? null);
       },
       receivePurchaseOrder: async (id, receivedItems, tenantId = DEFAULT_TENANT_ID) => {
@@ -620,7 +629,7 @@ export class SQLiteDatabase {
         };
         this.db!.prepare("UPDATE purchase_orders SET status = ?, received_date = ?, updated_at = ? WHERE id = ? AND tenant_id = ?")
           .run([updated.status, updated.receivedDate!.toISOString(), new Date().toISOString(), id, tenantId]);
-        this.persist();
+        await this.persist();
         return this.products.getPurchaseOrders(tenantId).then((list) => list.find((p) => p.id === id) ?? null);
       },
     };
@@ -643,7 +652,7 @@ export class SQLiteDatabase {
           VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?, ?)
         `).run([id, tenantId, customer.name, customer.phone ?? null, customer.email ?? null, customer.address ?? null,
           customer.city ?? null, JSON.stringify(customer.tags ?? []), customer.notes ?? null, now]);
-        this.persist();
+        await this.persist();
         const created = await this.customers.findById(id, tenantId);
         if (!created) throw new Error("Failed to create customer");
         return created;
@@ -676,13 +685,13 @@ export class SQLiteDatabase {
         `).run([updated.name, updated.phone ?? null, updated.email ?? null, updated.address ?? null, updated.city ?? null,
           updated.totalSpent, updated.ordersCount, updated.lastOrderAt?.toISOString() ?? null,
           JSON.stringify(updated.tags), updated.notes ?? null, id, tenantId]);
-        this.persist();
+        await this.persist();
         return this.customers.findById(id, tenantId);
       },
       delete: async (id, tenantId = DEFAULT_TENANT_ID) => {
         await this.ensureInitialized();
         const result = this.db!.prepare("DELETE FROM customers WHERE id = ? AND tenant_id = ?").run([id, tenantId]);
-        this.persist();
+        await this.persist();
         return result.changes > 0;
       },
       getTopCustomers: async (limit = 10, tenantId = DEFAULT_TENANT_ID) => {
@@ -712,7 +721,7 @@ export class SQLiteDatabase {
         `).run([id, tenantId, order.customerId ?? null, order.customerName ?? null, JSON.stringify(order.items),
           order.subtotal, order.discount, order.tax, order.shipping, order.total, order.paymentMethod,
           order.paymentStatus, order.status, order.notes ?? null, now, now]);
-        this.persist();
+        await this.persist();
         const created = await this.orders.findById(id, tenantId);
         if (!created) throw new Error("Failed to create order");
         return created;
@@ -729,6 +738,7 @@ export class SQLiteDatabase {
         if (filters.status) { conditions.push("status = ?"); params.push(filters.status); }
         if (filters.paymentStatus) { conditions.push("payment_status = ?"); params.push(filters.paymentStatus); }
         if (filters.customerId) { conditions.push("customer_id = ?"); params.push(filters.customerId); }
+        if (filters.customerName) { conditions.push("customer_name = ?"); params.push(filters.customerName); }
         if (filters.dateFrom) { conditions.push("created_at >= ?"); params.push(filters.dateFrom.toISOString()); }
         if (filters.dateTo) { conditions.push("created_at <= ?"); params.push(filters.dateTo.toISOString()); }
         const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
@@ -748,13 +758,13 @@ export class SQLiteDatabase {
           updated.subtotal, updated.discount, updated.tax, updated.shipping, updated.total, updated.paymentMethod,
           updated.paymentStatus, updated.status, updated.notes ?? null,
           updated.deliveredAt?.toISOString() ?? null, new Date().toISOString(), id, tenantId]);
-        this.persist();
+        await this.persist();
         return this.orders.findById(id, tenantId);
       },
       delete: async (id, tenantId = DEFAULT_TENANT_ID) => {
         await this.ensureInitialized();
         const result = this.db!.prepare("DELETE FROM orders WHERE id = ? AND tenant_id = ?").run([id, tenantId]);
-        this.persist();
+        await this.persist();
         return result.changes > 0;
       },
       getByDateRange: async (start, end, tenantId = DEFAULT_TENANT_ID) => {
@@ -798,7 +808,7 @@ export class SQLiteDatabase {
           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `).run([id, tenantId, expense.category, expense.description, expense.amount, expense.paymentMethod,
           new Date(expense.date).toISOString(), expense.receipt ?? null, expense.isRecurring ? 1 : 0, expense.recurringPeriod ?? null]);
-        this.persist();
+        await this.persist();
         return this.expenses.findById(id, tenantId) as Promise<Expense>;
       },
       findById: async (id, tenantId = DEFAULT_TENANT_ID) => {
@@ -828,13 +838,13 @@ export class SQLiteDatabase {
           is_recurring = ?, recurring_period = ? WHERE id = ? AND tenant_id = ?
         `).run([updated.category, updated.description, updated.amount, updated.paymentMethod,
           new Date(updated.date).toISOString(), updated.receipt ?? null, updated.isRecurring ? 1 : 0, updated.recurringPeriod ?? null, id, tenantId]);
-        this.persist();
+        await this.persist();
         return this.expenses.findById(id, tenantId);
       },
       delete: async (id, tenantId = DEFAULT_TENANT_ID) => {
         await this.ensureInitialized();
         const result = this.db!.prepare("DELETE FROM expenses WHERE id = ? AND tenant_id = ?").run([id, tenantId]);
-        this.persist();
+        await this.persist();
         return result.changes > 0;
       },
       getByCategory: async (category, tenantId = DEFAULT_TENANT_ID) => {
@@ -867,7 +877,7 @@ export class SQLiteDatabase {
           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `).run([id, tenantId, entry.type, entry.amount, entry.category, entry.description, entry.referenceId ?? null,
           entry.referenceType ?? null, new Date(entry.date).toISOString(), entry.paymentMethod]);
-        this.persist();
+        await this.persist();
         return this.cashFlow.findAll({ dateFrom: new Date(entry.date) }, tenantId).then((list) => list.find((e) => e.id === id)!);
       },
       findAll: async (filters = {}, tenantId = DEFAULT_TENANT_ID) => {
@@ -925,16 +935,16 @@ export class SQLiteDatabase {
         const existing = await this.config.get(tenantId);
         const merged = { ...(existing ?? {}), ...config };
         this.db!.prepare("INSERT OR REPLACE INTO settings (key, tenant_id, value) VALUES ('business_config', ?, ?)").run([tenantId, JSON.stringify(merged)]);
-        this.persist();
+        await this.persist();
         return merged as BusinessConfig;
       },
     };
     return this.configRepo;
   }
 
-  close(): void {
+  async close(): Promise<void> {
     if (this.db) {
-      this.persist();
+      await this.persist();
       this.db.close();
       this.db = null;
     }

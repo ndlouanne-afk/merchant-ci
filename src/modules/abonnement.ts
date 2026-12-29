@@ -176,8 +176,12 @@ export class AbonnementModule implements Module {
     await this.ctx.db.config.set(clean as any, tenantId);
   }
 
-  async getStatus(tenantId?: string): Promise<SubscriptionStatusInfo> {
-    return computeSubscriptionStatus(await this.load(tenantId ?? this.tenantId));
+  async getStatus(tenantId?: string): Promise<SubscriptionStatusInfo & { merchantJid?: string }> {
+    const state = await this.load(tenantId ?? this.tenantId);
+    return {
+      ...computeSubscriptionStatus(state),
+      merchantJid: state.merchantJid,
+    };
   }
 
   /** Crée l'essai au premier message du commerçant et l'enregistre comme numéro destinataire. */
