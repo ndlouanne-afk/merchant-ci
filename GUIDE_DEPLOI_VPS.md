@@ -56,7 +56,7 @@ docker compose version
 ## 4. Récupérer le code et l'environnement
 
 ```bash
-git clone https://github.com/TON_COMPTE/ri.git merchant-ci
+git clone https://github.com/ndlouanne-afk/merchant-ci.git merchant-ci
 cd merchant-ci
 
 # Créer le .env (adapte SHOP_NAME si besoin)
