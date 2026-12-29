@@ -1,11 +1,17 @@
 services:
   - type: web
     name: merchant-ci
-    env: node
-    buildCommand: npm install
-    startCommand: npx tsx src/cli/index.ts serve
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: sh -c "npx tsx src/cli/index.ts serve & npx tsx src/whatsapp-bot.ts"
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
         value: 3000
+      - key: SHOP_NAME
+        value: Mon Commerce
+      - key: SHOP_TYPE
+        value: restaurant
+      - key: MERCHANT_PHONE
+        value: +225 07 00 75 96 87

@@ -13,3 +13,6 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=3000
+      - SHOP_NAME=Mon Commerce
+      - SHOP_TYPE=restaurant
+      - MERCHANT_PHONE=+225 07 00 75 96 87
