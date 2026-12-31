@@ -5,6 +5,7 @@ import { AnnalesModule } from './modules/annales.js';
 import { RevisionModule } from './modules/revision.js';
 import { FlashcardsModule } from './modules/flashcards.js';
 import { SimulationModule } from './modules/simulation.js';
+import { registerPaymentRoutes } from './modules/payment.js';
 import { ExamLevel, ExamSubject } from './core/types.js';
 import { getDb } from './data/db.js';
 import { fileURLToPath } from 'url';
@@ -25,6 +26,7 @@ agent.use(new SimulationModule());
 
 app.use(express.json());
 app.use(express.static(join(__dirname, '../dist-client')));
+registerPaymentRoutes(app);
 
 app.get('/api/qcm', async (req: Request, res: Response) => {
   try {

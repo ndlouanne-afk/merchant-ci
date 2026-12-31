@@ -742,17 +742,35 @@
       </div>
     </div>
 
-    <!-- Premium Section -->
-    <div class="controls" id="premiumControls" data-section="premium" style="display: none;">
+    <!-- Section Premium - accessible à tous, paiement optionnel -->
+    <div class="controls" id="premiumControls" data-section="premium">
       <h2>Offre Premium</h2>
       <div class="premium-card">
         <h3>Accès illimité à tout le contenu</h3>
         <p>QCM, annales, fiches de révision pour tous les niveaux (CEPE, BEPC, BAC)</p>
-        <p style="font-size: 1.5rem; margin: 1rem 0;">1 500 FCFA / mois</p>
-        <button class="premium-btn" id="unlockBtn">Débloquer maintenant</button>
+        <p style="font-size: 1.5rem; margin: 1rem 0;">Contribution suggérée : 1 500 FCFA / mois</p>
+        <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted);">(Gratuit si vous ne pouvez pas contribuer - tout le contenu reste accessible)</p>
+        <div id="paymentForm" style="margin-top: 1rem;">
+        <h3 style="color: var(--fg); margin-bottom: 1rem;">Paiement Mobile Money - 1 500 FCFA</h3>
+        <div style="background: var(--bg-subtle); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Opérateur</label>
+          <select id="paymentOperator" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px;">
+            <option value="mtn">MTN Mobile Money</option>
+            <option value="moov">Moov Money</option>
+            <option value="orange">Orange Money</option>
+          </select>
+        </div>
+        <div style="background: var(--bg-subtle); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Numéro de téléphone</label>
+          <input type="tel" id="paymentPhone" placeholder="Ex: 07 00 00 00 00" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px;">
+        </div>
+        <button id="initiatePaymentBtn" class="premium-btn">Initiater le paiement</button>
+        <button id="cancelPaymentBtn" style="background: transparent; border: 1px solid var(--border); padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; margin-left: 0.5rem;">Annuler</button>
       </div>
-      <p style="text-align: center; color: var(--muted); font-size: 0.875rem;">
-        Paiement sécurisé via Mobile Money (Wave, Orange Money, MTN MoMo)
+      <div id="paymentResult" style="margin-top: 1rem; padding: 1rem; border-radius: 8px; display: none;"></div>
+      <div id="paymentUssd" style="margin-top: 1rem; padding: 1rem; background: var(--accent); color: white; border-radius: 8px; display: none; font-family: monospace;"></div>
+      <p style="text-align: center; color: var(--muted); font-size: 0.875rem; margin-top: 1rem;">
+        Paiement sécurisé via Mobile Money (MTN, Moov, Orange Money)
       </p>
     </div>
 
@@ -1561,18 +1579,102 @@
       }
     });
 
-    // Débloquer Premium
+    // Débloquer Premium - affiche le formulaire de paiement
     fcElements.unlockBtn.addEventListener('click', () => {
-      alert('Redirection vers le paiement Mobile Money (Wave, Orange Money, MTN MoMo) — 1 500 FCFA/mois.');
+      const paymentForm = document.getElementById('paymentForm');
+      paymentForm.style.display = 'block';
     });
 
-    // Verrouiller le contenu Premium si non abonné
-    const isPremium = localStorage.getItem('ropero_premium') === 'true';
-    if (!isPremium) {
-      fcElements.tabBtns.forEach(btn => {
-        if (btn.dataset.tab === 'premium') btn.classList.add('locked');
-      });
-    }
+    // Initier le paiement
+    const initiatePaymentBtn = document.getElementById('initiatePaymentBtn');
+    const cancelPaymentBtn = document.getElementById('cancelPaymentBtn');
+
+    initiatePaymentBtn.addEventListener('click', async () => {
+      const phone = document.getElementById('paymentPhone').value;
+      const operator = document.getElementById('paymentOperator').value;
+
+      if (!phone) {
+        alert('Veuillez saisir votre numéro de téléphone');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/payment/initiate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, operator })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          const resultDiv = document.getElementById('paymentResult');
+          const ussdDiv = document.getElementById('paymentUssd');
+          resultDiv.style.display = 'block';
+          resultDiv.style.background = 'var(--bg-subtle)';
+          resultDiv.innerHTML = `
+            <h4 style="margin: 0 0 0.5rem 0;">Paiement initié ✅</h4>
+            <p style="margin: 0.25rem 0;">Montant : ${data.amount} FCFA</p>
+            <p style="margin: 0.25rem 0;">Opérateur : ${data.operator.toUpperCase()}</p>
+            <p style="margin: 0.25rem 0;">Numéro : ${data.phone}</p>
+            <p style="margin: 0.25rem 0; font-size: 0.875rem; color: var(--muted);">${data.instructions.join(' • ')}</p>
+          `;
+          ussdDiv.style.display = 'block';
+          ussdDiv.textContent = 'Composez : ' + data.ussdCode;
+        } else {
+          alert('Erreur: ' + data.error);
+        }
+      } catch (err) {
+        alert('Erreur de connexion au serveur');
+      }
+    });
+
+    cancelPaymentBtn.addEventListener('click', () => {
+      document.getElementById('paymentForm').style.display = 'none';
+      document.getElementById('paymentResult').style.display = 'none';
+      document.getElementById('paymentUssd').style.display = 'none';
+    });
+
+    // Confirmer le paiement (saisie du code de transaction)
+    const confirmBtn = document.createElement('button');
+    confirmBtn.className = 'premium-btn';
+    confirmBtn.textContent = 'J\'ai payé - Confirmer';
+    confirmBtn.style.marginTop = '1rem';
+    confirmBtn.addEventListener('click', async () => {
+      const transactionId = prompt('Entrez le code de transaction Mobile Money reçu par SMS :');
+      if (!transactionId) return;
+
+      const phone = document.getElementById('paymentPhone').value;
+      const operator = document.getElementById('paymentOperator').value;
+
+      try {
+        const res = await fetch('/api/payment/confirm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, operator, transactionId })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          localStorage.setItem('ropero_premium', 'true');
+          alert('🎉 Abonnement premium activé ! Vous avez maintenant accès à tout le contenu.');
+          window.location.reload();
+        } else {
+          alert('Erreur: ' + data.error);
+        }
+      } catch (err) {
+        alert('Erreur de connexion au serveur');
+      }
+    });
+
+    // Insérer le bouton de confirmation sous le formulaire
+    const paymentForm = document.getElementById('paymentForm');
+    paymentForm.appendChild(confirmBtn);
+
+    // Tout le contenu est accessible gratuitement
+    // (le bouton premium reste disponible pour ceux qui veulent contribuer)
+    fcElements.tabBtns.forEach(btn => {
+      if (btn.dataset.tab === 'premium') btn.classList.remove('locked');
+    });
 
     // PWA Installation
     let deferredPrompt;

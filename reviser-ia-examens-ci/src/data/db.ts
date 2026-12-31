@@ -15,7 +15,18 @@ export function getDb(): Database.Database {
   _db.pragma("journal_mode = WAL");
   _db.pragma("foreign_keys = ON");
   initSchema(_db);
+  runMigrations(_db);
   return _db;
+}
+
+function runMigrations(db: Database.Database) {
+  // Migration for existing databases created before operator/transaction_id columns
+  try {
+    db.exec('ALTER TABLE subscriptions ADD COLUMN operator TEXT');
+  } catch (e) {}
+  try {
+    db.exec('ALTER TABLE subscriptions ADD COLUMN transaction_id TEXT');
+  } catch (e) {}
 }
 
 function initSchema(db: Database.Database) {
@@ -60,7 +71,9 @@ function initSchema(db: Database.Database) {
       phone TEXT NOT NULL UNIQUE,
       plan TEXT NOT NULL,
       started_at TEXT NOT NULL,
-      expires_at TEXT NOT NULL
+      expires_at TEXT NOT NULL,
+      operator TEXT,
+      transaction_id TEXT
     );
     CREATE TABLE IF NOT EXISTS teachers (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
