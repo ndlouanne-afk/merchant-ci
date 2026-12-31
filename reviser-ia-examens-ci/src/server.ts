@@ -50,8 +50,12 @@ app.get('/api/qcm', async (req: Request, res: Response) => {
 
 app.get('/api/stats', async (req: Request, res: Response) => {
   try {
-    // Return stats
-    res.json({ totalQuestions: 487, subjects: 9, flashcards: 494 });
+    // Statistiques réelles depuis la base de données
+    const db = getDb();
+    const totalQuestions = db.prepare('SELECT COUNT(*) as c FROM questions').get() as { c: number };
+    const totalFlashcards = db.prepare('SELECT COUNT(*) as c FROM flashcards').get() as { c: number };
+    const subjects = db.prepare('SELECT COUNT(DISTINCT subject) as c FROM questions').get() as { c: number };
+    res.json({ totalQuestions: totalQuestions.c, subjects: subjects.c, flashcards: totalFlashcards.c });
   } catch (err: any) {
     if (err.message?.includes('ECONNREFUSED') || err.message?.includes('ENOTFOUND')) {
       res.status(503).json({

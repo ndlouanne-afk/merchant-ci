@@ -1,83 +1,216 @@
 import { getDb } from "../src/data/db.js";
 
-const questions: any[] = [
-  { id: "math-qcm-001", subject: "mathematiques", level: "CEPE", type: "qcm", text: "Quel est le résultat de 7 × 8 ?", difficulty: "easy", points: 1, explanation: "7 × 8 = 56", options: ["54", "56", "63", "64"], correct: 1 },
-  { id: "math-qcm-002", subject: "mathematiques", level: "CEPE", type: "qcm", text: "Quel est le PGCD de 12 et 18 ?", difficulty: "medium", points: 2, explanation: "Le PGCD de 12 et 18 est 6.", options: ["2", "3", "6", "9"], correct: 2 },
-  { id: "fr-qcm-001", subject: "français", level: "CEPE", type: "qcm", text: "Quel est le synonyme de 'courageux' ?", difficulty: "easy", points: 1, explanation: "'Vaillant' signifie courageux.", options: ["Peureux", "Vaillant", "Paresseux", "Timide"], correct: 1 },
-  { id: "hist-qcm-001", subject: "histoire-geographie", level: "BEPC", type: "qcm", text: "En quelle année la Côte d'Ivoire a obtenu son indépendance ?", difficulty: "easy", points: 1, explanation: "La Côte d'Ivoire a obtenu son indépendance le 7 août 1960.", options: ["1958", "1960", "1962", "1965"], correct: 1 },
-  { id: "phys-qcm-001", subject: "physique-chimie", level: "BAC", type: "qcm", text: "Quelle est la formule de l'énergie cinétique ?", difficulty: "medium", points: 2, explanation: "L'énergie cinétique est E = ½mv².", options: ["E = mgh", "E = ½mv²", "E = mc²", "E = ½mv"], correct: 1 },
+const extraQuestions: any[] = [
+  // CEPE Mathématiques
+  {
+    id: "cepe-math-003",
+    subject: "mathematiques",
+    level: "CEPE",
+    type: "qcm",
+    text: "Un champ rectangulaire mesure 40 m de long et 25 m de large. Quel est son périmètre ?",
+    difficulty: "easy",
+    points: 1,
+    explanation: "Le périmètre d'un rectangle est P = (longueur + largeur) × 2 = (40 + 25) × 2 = 65 × 2 = 130 m.",
+    options: [
+      { label: "100 m", isCorrect: false },
+      { label: "130 m", isCorrect: true },
+      { label: "1000 m²", isCorrect: false },
+      { label: "65 m", isCorrect: false }
+    ]
+  },
+  {
+    id: "cepe-math-004",
+    subject: "mathematiques",
+    level: "CEPE",
+    type: "qcm",
+    text: "Convertis 3 kg et 500 g en grammes.",
+    difficulty: "medium",
+    points: 2,
+    explanation: "1 kg = 1000 g, donc 3 kg = 3000 g. 3000 g + 500 g = 3500 g.",
+    options: [
+      { label: "3050 g", isCorrect: false },
+      { label: "3500 g", isCorrect: true },
+      { label: "350 g", isCorrect: false },
+      { label: "30050 g", isCorrect: false }
+    ]
+  },
+  // CEPE Français
+  {
+    id: "cepe-fr-002",
+    subject: "français",
+    level: "CEPE",
+    type: "qcm",
+    text: "Dans la phrase 'Le petit chat noir dort sur le tapis', quel est l'adjectif qualificatif ?",
+    difficulty: "easy",
+    points: 1,
+    explanation: "'petit' et 'noir' qualifient le nom 'chat', ce sont des adjectifs qualificatifs.",
+    options: [
+      { label: "chat", isCorrect: false },
+      { label: "dort", isCorrect: false },
+      { label: "noir", isCorrect: true },
+      { label: "tapis", isCorrect: false }
+    ]
+  },
+  {
+    id: "cepe-fr-003",
+    subject: "français",
+    level: "CEPE",
+    type: "qcm",
+    text: "Quel est le temps du verbe dans la phrase : 'Demain, nous irons à Abidjan' ?",
+    difficulty: "easy",
+    points: 1,
+    explanation: "'irons' est le verbe aller conjugué au futur simple de l'indicatif.",
+    options: [
+      { label: "Présent de l'indicatif", isCorrect: false },
+      { label: "Imparfait", isCorrect: false },
+      { label: "Futur simple", isCorrect: true },
+      { label: "Passé composé", isCorrect: false }
+    ]
+  },
+
+  // BEPC Mathématiques
+  {
+    id: "bepc-math-001",
+    subject: "mathematiques",
+    level: "BEPC",
+    type: "qcm",
+    text: "Développe et réduis l'expression : A = (x + 3)²",
+    difficulty: "medium",
+    points: 2,
+    explanation: "Identité remarquable (a + b)² = a² + 2ab + b². Ici x² + 2(x)(3) + 3² = x² + 6x + 9.",
+    options: [
+      { label: "x² + 9", isCorrect: false },
+      { label: "x² + 6x + 9", isCorrect: true },
+      { label: "x² + 3x + 9", isCorrect: false },
+      { label: "2x + 6", isCorrect: false }
+    ]
+  },
+  {
+    id: "bepc-math-002",
+    subject: "mathematiques",
+    level: "BEPC",
+    type: "qcm",
+    text: "Dans un triangle ABC rectangle en A, si AB = 3 cm et AC = 4 cm, quelle est la longueur de l'hypoténuse BC ?",
+    difficulty: "easy",
+    points: 1,
+    explanation: "D'après le théorème de Pythagore : BC² = AB² + AC² = 3² + 4² = 9 + 16 = 25. Donc BC = 5 cm.",
+    options: [
+      { label: "5 cm", isCorrect: true },
+      { label: "7 cm", isCorrect: false },
+      { label: "12 cm", isCorrect: false },
+      { label: "25 cm", isCorrect: false }
+    ]
+  },
+  // BEPC Histoire-Géo
+  {
+    id: "bepc-hist-002",
+    subject: "histoire-geographie",
+    level: "BEPC",
+    type: "qcm",
+    text: "Quel est le fleuve le plus long de la Côte d'Ivoire parmi les suivants ?",
+    difficulty: "medium",
+    points: 2,
+    explanation: "Le Bandama est le fleuve le plus long de la Côte d'Ivoire (environ 950 km).",
+    options: [
+      { label: "La Comoé", isCorrect: false },
+      { label: "Le Bandama", isCorrect: true },
+      { label: "Le Sassandra", isCorrect: false },
+      { label: "Le Cavally", isCorrect: false }
+    ]
+  },
+
+  // BAC Mathématiques
+  {
+    id: "bac-math-001",
+    subject: "mathematiques",
+    level: "BAC",
+    type: "qcm",
+    text: "Quelle est la dérivée de la fonction f(x) = e^(2x) ?",
+    difficulty: "medium",
+    points: 2,
+    explanation: "La dérivée de e^(u(x)) est u'(x)e^(u(x)). Ici u(x) = 2x donc u'(x) = 2, d'où 2e^(2x).",
+    options: [
+      { label: "e^(2x)", isCorrect: false },
+      { label: "2e^(2x)", isCorrect: true },
+      { label: "2xe^(2x)", isCorrect: false },
+      { label: "1/(2x) e^(2x)", isCorrect: false }
+    ]
+  },
+  {
+    id: "bac-math-002",
+    subject: "mathematiques",
+    level: "BAC",
+    type: "qcm",
+    text: "Quelle est la limite de ln(x) quand x tend vers +∞ ?",
+    difficulty: "easy",
+    points: 1,
+    explanation: "La fonction logarithme népérien tend vers +∞ lorsque x tend vers +∞.",
+    options: [
+      { label: "0", isCorrect: false },
+      { label: "1", isCorrect: false },
+      { label: "+∞", isCorrect: true },
+      { label: "-∞", isCorrect: false }
+    ]
+  },
+  // BAC Physique-Chimie
+  {
+    id: "bac-phys-002",
+    subject: "physique-chimie",
+    level: "BAC",
+    type: "qcm",
+    text: "Quel est le pH d'une solution aqueuse neutre à 25 °C ?",
+    difficulty: "easy",
+    points: 1,
+    explanation: "À 25 °C, la neutralité acido-basique correspond à un pH égal à 7.",
+    options: [
+      { label: "0", isCorrect: false },
+      { label: "7", isCorrect: true },
+      { label: "14", isCorrect: false },
+      { label: "1", isCorrect: false }
+    ]
+  }
 ];
 
-const flashcards: any[] = [
-  { level: "CEPE", subject: "mathematiques", front: "PGCD de 12 et 18 ?", back: "6" },
-  { level: "CEPE", subject: "mathematiques", front: "7 × 8 = ?", back: "56" },
-  { level: "CEPE", subject: "français", front: "Synonyme de 'courageux' ?", back: "Vaillant" },
-  { level: "BEPC", subject: "histoire-geographie", front: "Date d'indépendance de la Côte d'Ivoire ?", back: "7 août 1960" },
-  { level: "BEPC", subject: "histoire-geographie", front: "Capitale de la Côte d'Ivoire ?", back: "Yamoussoukro" },
-  { level: "BAC", subject: "physique-chimie", front: "Formule de l'énergie cinétique ?", back: "E = ½mv²" },
-  { level: "BAC", subject: "physique-chimie", front: "Formule du poids ?", back: "P = mg" },
+const extraFlashcards: any[] = [
+  { level: "CEPE", subject: "mathematiques", front: "Périmètre du rectangle ?", back: "(Longueur + largeur) × 2" },
+  { level: "CEPE", subject: "mathematiques", front: "Aire du carré ?", back: "Côté × Côté" },
+  { level: "CEPE", subject: "français", front: "Qu'est-ce qu'un adjectif ?", back: "Mot qui qualifie le nom" },
+  { level: "BEPC", subject: "mathematiques", front: "Théorème de Pythagore ?", back: "AB² + AC² = BC² (dans rectangle en A)" },
+  { level: "BEPC", subject: "mathematiques", front: "Identité remarquable (a+b)² ?", back: "a² + 2ab + b²" },
+  { level: "BEPC", subject: "histoire-geographie", front: "Fleuve le plus long de CI ?", back: "Le Bandama (~950 km)" },
+  { level: "BAC", subject: "mathematiques", front: "Dérivée de e^(ux) ?", back: "u'e^(ux)" },
+  { level: "BAC", subject: "physique-chimie", front: "pH d'une solution neutre à 25°C ?", back: "pH = 7" },
+  { level: "BAC", subject: "physique-chimie", front: "Loi de Newton (2e loi) ?", back: "ΣF = m × a" }
 ];
 
 const db = getDb();
 
-const insAnn = db.prepare(
-  "INSERT INTO annales (id, year, subject, level, question_id, question_number) VALUES (?, ?, ?, ?, ?, ?)"
-);
-
-const insQ = db.prepare(
-  "INSERT INTO questions (id, subject, level, type, text, difficulty, points, explanation) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
-);
-const insO = db.prepare(
-  "INSERT INTO options (question_id, label, is_correct) VALUES (?, ?, ?)"
-);
-const insF = db.prepare(
-  "INSERT INTO flashcards (level, subject, front, back) VALUES (?, ?, ?, ?)"
-);
-
-const seedAll = () => {
+const insertData = () => {
   const run = db.transaction(() => {
-    insQ.run("math-qcm-001", "mathematiques", "CEPE", "qcm", "Quel est le résultat de 7 × 8 ?", "easy", 1, "7 × 8 = 56");
-    insO.run("math-qcm-001", "54", 0);
-    insO.run("math-qcm-001", "56", 1);
-    insO.run("math-qcm-001", "63", 0);
-    insO.run("math-qcm-001", "64", 0);
+    const insQ = db.prepare(
+      "INSERT OR IGNORE INTO questions (id, subject, level, type, text, difficulty, points, explanation) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+    );
+    const insO = db.prepare(
+      "INSERT INTO options (question_id, label, is_correct) VALUES (?, ?, ?)"
+    );
+    const insF = db.prepare(
+      "INSERT INTO flashcards (level, subject, front, back) VALUES (?, ?, ?, ?)"
+    );
 
-    insQ.run("math-qcm-002", "mathematiques", "CEPE", "qcm", "Quel est le PGCD de 12 et 18 ?", "medium", 2, "Le PGCD de 12 et 18 est 6.");
-    insO.run("math-qcm-002", "2", 0);
-    insO.run("math-qcm-002", "3", 0);
-    insO.run("math-qcm-002", "6", 1);
-    insO.run("math-qcm-002", "9", 0);
+    for (const q of extraQuestions) {
+      insQ.run(q.id, q.subject, q.level, q.type, q.text, q.difficulty, q.points, q.explanation);
+      for (const opt of q.options) {
+        insO.run(q.id, opt.label, opt.isCorrect ? 1 : 0);
+      }
+    }
 
-    insQ.run("fr-qcm-001", "français", "CEPE", "qcm", "Quel est le synonyme de 'courageux' ?", "easy", 1, "'Vaillant' signifie courageux.");
-    insO.run("fr-qcm-001", "Peureux", 0);
-    insO.run("fr-qcm-001", "Vaillant", 1);
-    insO.run("fr-qcm-001", "Paresseux", 0);
-    insO.run("fr-qcm-001", "Timide", 0);
-
-    insQ.run("hist-qcm-001", "histoire-geographie", "BEPC", "qcm", "En quelle année la Côte d'Ivoire a obtenu son indépendance ?", "easy", 1, "La Côte d'Ivoire a obtenu son indépendance le 7 août 1960.");
-    insO.run("hist-qcm-001", "1958", 0);
-    insO.run("hist-qcm-001", "1960", 1);
-    insO.run("hist-qcm-001", "1962", 0);
-    insO.run("hist-qcm-001", "1965", 0);
-
-    insQ.run("phys-qcm-001", "physique-chimie", "BAC", "qcm", "Quelle est la formule de l'énergie cinétique ?", "medium", 2, "L'énergie cinétique est E = ½mv².");
-    insO.run("phys-qcm-001", "E = mgh", 0);
-    insO.run("phys-qcm-001", "E = ½mv²", 1);
-    insO.run("phys-qcm-001", "E = mc²", 0);
-    insO.run("phys-qcm-001", "E = ½mv", 0);
-
-    insAnn.run("a-1", 2023, "mathematiques", "CEPE", "math-qcm-001", 1);
-    insAnn.run("a-2", 2023, "mathematiques", "CEPE", "math-qcm-002", 2);
-    insAnn.run("a-3", 2022, "français", "CEPE", "fr-qcm-001", 1);
-    insAnn.run("a-4", 2023, "histoire-geographie", "BEPC", "hist-qcm-001", 1);
-    insAnn.run("a-5", 2023, "physique-chimie", "BAC", "phys-qcm-001", 1);
-
-    for (const f of flashcards) {
+    for (const f of extraFlashcards) {
       insF.run(f.level, f.subject, f.front, f.back);
     }
   });
+
   run();
-  console.log("Seed terminé : 5 questions, 20 options, 7 flashcards.");
+  console.log("Base de données enrichie avec succès !");
 };
 
-seedAll();
+insertData();
