@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ropero - Préparation aux Examens CI</title>
+  <meta name="theme-color" content="#0891b2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ropero">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-subtle: #f1f5f9;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --accent: #0891b2;
+      --accent-hover: #0e7490;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --card: #ffffff;
+      --border: #cbd5e1;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --bg-subtle: #1e293b;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #67e8f9;
+      --accent-hover: #38bdf8;
+      --success: #34d399;
+      --warning: #fcd34d;
+      --error: #f87171;
+      --card: #1e293b;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      margin: 0;
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .dark-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.25rem;
+      cursor: pointer;
+      z-index: 100;
+    }
+
+    .dark-toggle:hover { color: var(--fg); }
+
+    header {
+      padding: 2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 0.75rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.5rem;
+      margin: 0 auto;
+    }
+
+    h1 { font-size: 1.75rem; font-weight: 600; margin: 0.5rem 0 0.25rem; }
+    .subtitle { color: var(--muted); font-size: 0.875rem; }
+
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .stat-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+    .stat-number { font-size: 2rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem; }
+    .stat-label { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .controls h2 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: var(--fg);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--fg);
+    }
+
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 0.875rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group select:focus,
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.15);
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+    .option-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      min-height: 44px;
+      font-size: 0.875rem;
+    }
+
+    .option-btn:hover { border-color: var(--accent); background: var(--bg); }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: rgba(8, 145, 178, 0.1);
+      color: var(--accent);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+    }
+
+    .option-btn.incorrect {
+      border-color: var(--error);
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--error);
+    }
+
+    .option-label { font-weight: 500; display: block; margin-bottom: 0.25rem; }
+    .option-text { font-size: 0.9rem; }
+
+    .option-feedback {
+      margin-top: 0.25rem;
+      font-size: 0.7rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .option-feedback.visible { opacity: 1; }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+      transition: width 0.3s ease;
+    }
+
+    .result-card {
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      display: none;
+    }
+
+    .result-card.correct {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--success);
+      display: block;
+    }
+
+    .result-card.incorrect {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--error);
+      display: block;
+    }
+
+    .result-text { color: var(--accent); font-weight: 500; }
+
+    .loading { text-align: center; padding: 3rem; color: var(--muted); }
+
+    .error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid var(--error);
+      color: var(--error);
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      display: none;
+    }
+
+    .error.visible { display: block; }
+
+    .no-qcm {
+      text-align: center;
+      padding: 3rem;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      width: 90%;
+      max-width: 400px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: modalIn 0.3s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal h2 { margin-top: 0; margin-bottom: 1rem; }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .modal-close:hover { color: var(--fg); }
+
+    /* Buttons */
+    .start-btn {
+      width: 100%;
+      padding: 0.875rem;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 1rem;
+    }
+
+    .start-btn:hover { background: var(--accent-hover); }
+
+    .start-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Tabs */
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .tab-btn:hover { color: var(--fg); }
+
+    /* Flashcards */
+    .flashcard {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 1rem 0;
+      min-height: 150px;
+      cursor: pointer;
+      transition: all 0.3s;
+      perspective: 1000px;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+    .flashcard-text { font-size: 1.1rem; font-weight: 500; }
+
+    /* Premium */
+    .premium-card {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      color: white;
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      margin: 1rem 0;
+    }
+    .premium-card h3 { margin: 0 0 1rem 0; color: white; }
+    .premium-btn {
+      background: white;
+      color: var(--accent);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    .premium-btn:hover { opacity: 0.9; }
+    .locked { opacity: 0.5; pointer-events: none; filter: grayscale(1); }
+
+    /* Explication */
+    .explanation {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      color: var(--fg);
+      display: none;
+      white-space: pre-wrap;
+    }
+    .explanation.visible { display: block; }
+
+    /* Score final */
+    .score-summary {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      margin: 1rem 0;
+      display: none;
+    }
+    .score-summary.visible { display: block; }
+    .score-big { font-size: 2.5rem; font-weight: 700; color: var(--accent); }
+    .score-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .score-detail { margin-top: 0.75rem; font-size: 0.9rem; }
+    .score-best { margin-top: 0.5rem; font-size: 0.8rem; color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      header { padding: 1rem; }
+      h1 { font-size: 1.5rem; }
+      .subtitle { font-size: 0.75rem; }
+      main { padding: 1rem; }
+      .controls { padding: 1rem; }
+    }
+    .history-row {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card-bg, #fff);
+      overflow: hidden;
+    }
+    .history-row .history-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: rgba(8, 145, 178, 0.12);
+      z-index: 0;
+    }
+    .history-row > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* PWA Install Button & Network Status */
+    #installBtn {
+      display: none;
+      background: #0891b2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .network-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+    .online { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+    .offline { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    /* iOS Install Modal */
+    .ios-install-modal {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      z-index: 1000;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+      display: none;
+      animation: slideUp 0.5s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1;
+      white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.75rem 0.5rem;
+      font-size: 0.85rem;
+    }
+    .tab-btn i { font-size: 1.25rem; }
+
+    @media (max-width: 768px) {
+      .tabs {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin-bottom: 0;
+        background: var(--card);
+        border-top: 1px solid var(--border);
+        border-bottom: none;
+        padding: 0.5rem;
+        z-index: 100;
+        padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+        gap: 0;
+      }
+      .tab-btn {
+        border: none !important;
+        border-radius: 8px;
+      }
+      .tab-btn.active {
+        background: var(--bg-subtle);
+        color: var(--accent);
+      }
+      main {
+        padding-bottom: 80px; /* Space for bottom nav */
+      }
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+      }
+      .stat-card { padding: 0.75rem; }
+      .stat-number { font-size: 1.1rem; }
+      .stat-label { font-size: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <button class="dark-toggle" id="darkToggle" aria-label="Basculer le mode nuit">🌙</button>
+  <button class="dark-toggle" id="demoToggle" aria-label="Activer/désactiver le mode démo" style="margin-left: 0.5rem; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 1rem; cursor: pointer; font-size: 0.875rem;">📚 DÉMO</button>
+  <button class="dark-toggle" id="teacherToggle" style="margin-left: 0.5rem; background: #10b981; color: white; border: none; border-radius: 8px; padding: 0.5rem 1rem; cursor: pointer; font-size: 0.875rem;">👨‍🏫 ENSEIGNANT</button>
+  <button id="installBtn">📲 Installer</button>
+
+  <header>
+    <div class="logo">R</div>
+    <h1>Ropero</h1>
+    <p class="subtitle">Agent IA de préparation aux examens CI</p>
+    <div id="networkStatus" class="network-badge online">
+      <span class="status-dot"></span>
+      <span class="status-text">En ligne</span>
+    </div>
+  </header>
+
+  <!-- iOS Install Instructions -->
+  <div id="iosInstall" class="ios-install-modal">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+      <strong style="font-size: 1rem;">Installer Ropero sur iPhone</strong>
+      <button onclick="document.getElementById('iosInstall').style.display='none'" style="background:none; border:none; font-size:1.5rem; cursor:pointer; line-height:1; padding:0; color:var(--muted);">&times;</button>
+    </div>
+    <p style="font-size: 0.85rem; line-height: 1.4; color: var(--muted);">
+      Pour utiliser Ropero comme une application :<br>
+      1. Appuyez sur le bouton <strong>Partager</strong> <span style="font-size: 1.1rem;">⎋</span> en bas de Safari.<br>
+      2. Faites défiler et appuyez sur <strong>Sur l'écran d'accueil</strong> <span style="font-size: 1.1rem;">➕</span>.
+    </p>
+  </div>
+
+  <main>
+    <!-- Stats -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-number" id="totalQuestions">0</div>
+        <div class="stat-label">QCM au total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="subjectCount">0</div>
+        <div class="stat-label">Sujets</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="flashcardCount">0</div>
+        <div class="stat-label">Fiches révision</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs" id="tabs" style="display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border);">
+      <button class="tab-btn active" data-tab="qcm">QCM</button>
+      <button class="tab-btn" data-tab="flashcards">Fiches de révision</button>
+      <button class="tab-btn" data-tab="history">Historique</button>
+      <button class="tab-btn" data-tab="premium">Premium</button>
+    </div>
+
+    <!-- QCM Controls -->
+    <div class="controls" id="controls" data-section="qcm">
+      <h2>Lancer un QCM</h2>
+      <p>Personnalisez votre révision ci-dessous</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Niveau</label>
+          <select id="levelSelect" onchange="updateSubjectOptions()">
+            <option value="">Sélectionner...</option>
+            <option value="CEPE">CEPE</option>
+            <option value="BEPC">BEPC</option>
+            <option value="BAC">BAC</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sujet</label>
+          <select id="subjectSelect" disabled>
+            <option value="">Sélectionner d'abord le niveau</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre de questions</label>
+          <input type="number" id="countInput" value="5" min="1" max="50">
+        </div>
+        <div class="form-group">
+          <label>Mode</label>
+          <select id="modeSelect">
+            <option value="normal">Normal</option>
+            <option value="timed">Chronométré (30 min)</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="start-btn" id="startBtn" disabled>Commencer le QCM</button>
+    </div>
+
+    <!-- QCM Area -->
+    <div class="qcm-card" id="qcmCard" style="display: none;">
+      <div class="qcm-question" id="questionText"></div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+      <div class="result-card correct" id="resultCorrect" style="display: none;">
+        <span class="result-text">Bonne réponse !</span>
+      </div>
+      <div class="result-card incorrect" id="resultIncorrect" style="display: none;">
+        <span class="result-text">Mauvaise réponse</span>
+      </div>
+      <div class="explanation" id="explanation"></div>
+      <button class="option-btn" id="nextBtn" style="display: none;">Question suivante</button>
+    </div>
+
+    <!-- Flashcards Section -->
+    <div class="controls" id="flashcardControls" data-section="flashcards" style="display: none;">
+      <h2>Fiches de révision</h2>
+      <p>Cliquez sur une fiche pour basculer et voir la réponse</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Niveau</label>
+          <select id="fcLevelSelect">
+            <option value="CEPE">CEPE</option>
+            <option value="BEPC">BEPC</option>
+            <option value="BAC">BAC</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sujet</label>
+          <select id="fcSubjectSelect">
+            <option value="mathematiques">Mathématiques</option>
+            <option value="français">Français</option>
+            <option value="svt">SVT</option>
+            <option value="physique-chimie">Physique-Chimie</option>
+            <option value="histoire-geographie">Histoire-Géo</option>
+            <option value="philosophie">Philosophie</option>
+            <option value="anglais">Anglais</option>
+            <option value="economie_gestion">Économie-Gestion</option>
+            <option value="chimie">Chimie</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-inner">
+          <div class="flashcard-front flashcard-text" id="cardFront">Chargement...</div>
+          <div class="flashcard-back flashcard-text" id="cardBack"></div>
+        </div>
+      </div>
+
+      <div class="flashcard-progress" id="fcProgress" style="font-size: 0.875rem; color: var(--muted); margin-bottom: 1rem;"></div>
+      <div style="display: flex; gap: 1rem;">
+        <button class="option-btn" style="flex: 1; min-height: 44px; padding: 0.75rem;" id="fcPrev">Précédent</button>
+        <button class="option-btn" style="flex: 1; min-height: 44px; padding: 0.75rem;" id="fcNext">Suivant</button>
+      </div>
+    </div>
+
+    <!-- Premium Section -->
+    <div class="controls" id="premiumControls" data-section="premium" style="display: none;">
+      <h2>Offre Premium</h2>
+      <div class="premium-card">
+        <h3>Accès illimité à tout le contenu</h3>
+        <p>QCM, annales, fiches de révision pour tous les niveaux (CEPE, BEPC, BAC)</p>
+        <p style="font-size: 1.5rem; margin: 1rem 0;">1 500 FCFA / mois</p>
+        <button class="premium-btn" id="unlockBtn">Débloquer maintenant</button>
+      </div>
+      <p style="text-align: center; color: var(--muted); font-size: 0.875rem;">
+        Paiement sécurisé via Mobile Money (Wave, Orange Money, MTN MoMo)
+      </p>
+    </div>
+
+    <!-- Teacher Section -->
+    <div class="controls" id="teacherControls" data-section="teacher" style="display: none;">
+      <h2>Mode Enseignant</h2>
+      <p>Accès aux statistiques détaillées et gestion du contenu</p>
+      <div class="teacher-stats">
+        <p>Questions ajoutées : <span id="teacherQuestionsCount">0</span></p>
+      </div>
+      <button class="teacher-btn" id="addQuestionBtn">Ajouter une question</button>
+      <button class="teacher-btn" id="viewQuestionsBtn">Voir toutes les questions</button>
+    </div>
+
+    <!-- Historique -->
+    <div class="controls" id="historyControls" data-section="history" style="display: none;">
+      <h2>Historique de révision</h2>
+      <p>Vos résultats précédents et progression</p>
+      <div id="historyList" style="margin-top: 1rem;"></div>
+      <button class="teacher-btn" id="clearHistoryBtn" style="margin-top: 1rem;">Effacer l'historique</button>
+    </div>
+
+    <!-- No QCM message -->
+    <div class="no-qcm" id="noQcm" style="display: none;">
+      <p>Aucun QCM trouvé pour cette combinaison. Essayez d'autres paramètres.</p>
+    </div>
+  </main>
+
+  <!-- Result Modal -->
+  <div class="modal" id="resultModal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Fermurer" id="modalClose">&times;</button>
+      <h2 id="modalTitle">Résultat</h2>
+      <p id="modalMessage">Vous avez bien révisé !</p>
+      <div id="demoInfo" style="margin-top: 1rem; padding: 0.75rem; background: var(--bg-subtle); border-radius: 8px; font-size: 0.875rem; display: none;">
+        <strong>Mode démo activé</strong> — Ces questions sont des exemples. Connectez le serveur pour des questions réelles.
+      </div>
+      <button class="option-btn" style="width: 100%; margin-top: 1rem; padding: 0.75rem;">Continuer</button>
+    </div>
+  </div>
+
+  <script>
+    // État de l'application
+    const state = {
+      currentQuestionIndex: 0,
+      score: 0,
+      total: 0,
+      questions: [],
+      selectedAnswer: null,
+      theme: localStorage.getItem('theme') === 'dark' ? 'dark' : 'light',
+      isDemo: false,
+      isTeacher: false,
+    };
+
+    // Élément du DOM
+    const elements = {
+      darkToggle: document.getElementById('darkToggle'),
+      levelSelect: document.getElementById('levelSelect'),
+      subjectSelect: document.getElementById('subjectSelect'),
+      countInput: document.getElementById('countInput'),
+      startBtn: document.getElementById('startBtn'),
+      qcmCard: document.getElementById('qcmCard'),
+      questionText: document.getElementById('questionText'),
+      optionsGrid: document.getElementById('optionsGrid'),
+      progressFill: document.getElementById('progressFill'),
+      resultCorrect: document.getElementById('resultCorrect'),
+      resultIncorrect: document.getElementById('resultIncorrect'),
+      explanation: document.getElementById('explanation'),
+      nextBtn: document.getElementById('nextBtn'),
+      noQcm: document.getElementById('noQcm'),
+      controls: document.getElementById('controls'),
+      resultModal: document.getElementById('resultModal'),
+      modalTitle: document.getElementById('modalTitle'),
+      modalMessage: document.getElementById('modalMessage'),
+      modalClose: document.getElementById('modalClose'),
+      demoToggle: document.getElementById('demoToggle'),
+      teacherToggle: document.getElementById('teacherToggle'),
+      totalQuestions: document.getElementById('totalQuestions'),
+      subjectCount: document.getElementById('subjectCount'),
+      flashcardCount: document.getElementById('flashcardCount'),
+    };
+
+    // Mettre à jour les statistiques affichées
+    function updateStats() {
+      const totalQ = state.questions.length;
+      elements.totalQuestions.textContent = totalQ;
+      elements.subjectCount.textContent = new Set(state.questions.map(q => q.subject)).size || 1;
+      elements.flashcardCount.textContent = 0;
+    }
+
+    // Initialiser le thème
+    function initTheme() {
+      if (state.theme === 'dark') {
+        document.body.setAttribute('data-theme', 'dark');
+        elements.darkToggle.textContent = '☀️';
+      } else {
+        document.body.removeAttribute('data-theme');
+        elements.darkToggle.textContent = '🌙';
+      }
+    }
+
+    // Initialiser le mode démo
+    function initDemoMode() {
+      state.isDemo = localStorage.getItem('ropero_demo') === '1';
+      updateDemoUI();
+      // Si en mode démo, charger des questions exemple
+      if (state.isDemo) {
+        loadDemoQuestions();
+      }
+    }
+
+    // Mettre à jour l'interface mode démo
+    function updateDemoUI() {
+      const demoInfo = document.getElementById('demoInfo');
+      if (!demoInfo) return;
+
+      if (state.isDemo) {
+        demoInfo.style.display = 'block';
+        // En mode démo, lancer automatiquement les questions exemple
+        if (state.questions.length === 0) {
+          loadDemoQuestions();
+        }
+        // Garder les boutons actifs pour pouvoir répondre
+        elements.startBtn.disabled = false;
+        elements.startBtn.style.opacity = '1';
+        elements.startBtn.style.cursor = 'pointer';
+      } else {
+        demoInfo.style.display = 'none';
+        // Réactiver les boutons
+        document.querySelectorAll('.option-btn').forEach(btn => {
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          btn.style.cursor = 'pointer';
+        });
+        elements.startBtn.disabled = false;
+        elements.startBtn.style.opacity = '1';
+        elements.startBtn.style.cursor = 'pointer';
+      }
+    }
+
+    // Basculer l'interface enseignant
+    function toggleTeacherUI() {
+      const isTeacher = state.isTeacher === true;
+      const teacherControls = document.getElementById('teacherControls');
+      const premiumControls = document.getElementById('premiumControls');
+
+      if (isTeacher) {
+        teacherControls.style.display = 'block';
+        // Cacher la section Premium quand on est en mode enseignant
+        if (premiumControls) {
+          premiumControls.style.display = 'none';
+        }
+        // Réactiver tous les contrôles
+        document.querySelectorAll('.option-btn').forEach(btn => {
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          btn.style.cursor = 'pointer';
+        });
+        elements.startBtn.disabled = false;
+        elements.startBtn.style.opacity = '1';
+        elements.startBtn.style.cursor = 'pointer';
+      } else {
+        teacherControls.style.display = 'none';
+        // Rétablir l'affichage premium si on n'est pas en mode démo
+        if (premiumControls) {
+          const isPremium = localStorage.getItem('ropero_premium') === 'true';
+          premiumControls.style.display = !state.isDemo && !isPremium ? 'block' : 'none';
+        }
+      }
+    }
+
+    // Charger des questions exemple en mode démo
+    function loadDemoQuestions() {
+      const demoQuestions = [
+        {
+          id: '1',
+          text: 'Quel est le résultat de 5 + 3 ?',
+          options: [
+            { label: 'A. 5', isCorrect: false, explanation: '5 + 3 égale 8, pas 5.' },
+            { label: 'B. 8', isCorrect: true, explanation: '5 + 3 égale 8. C\'est la bonne réponse.' },
+            { label: 'C. 15', isCorrect: false, explanation: '15 serait 5 × 3, mais on additionne.' },
+            { label: 'D. 2', isCorrect: false, explanation: '2 est trop petit pour 5 + 3.' }
+          ],
+          explanation: 'L\'addition 5 + 3 donne 8. On compte 3 unités de plus que 5.'
+        },
+        {
+          id: '2',
+          text: 'Quel est le mois qui suit janvier ?',
+          options: [
+            { label: 'A. Février', isCorrect: true, explanation: 'Février suit janvier dans l\'année.' },
+            { label: 'B. Mars', isCorrect: false, explanation: 'Mars suit février.' },
+            { label: 'C. Décembre', isCorrect: false, explanation: 'Décembre précède janvier.' },
+            { label: 'D. Avril', isCorrect: false, explanation: 'Avril suit mars.' }
+          ],
+          explanation: 'L\'ordre des mois commence par janvier, puis février.'
+        },
+        {
+          id: '3',
+          text: 'Combien font 15 − 7 ?',
+          options: [
+            { label: 'A. 7', isCorrect: false, explanation: '7 reste de 15 − 7, pas vrai.' },
+            { label: 'B. 8', isCorrect: false, explanation: '8 n\'est pas le résultat.' },
+            { label: 'C. 22', isCorrect: false, explanation: '22 serait 15 + 7, mais on soustrait.' },
+            { label: 'D. 8', isCorrect: true, explanation: '15 − 7 égale 8.' }
+          ],
+          explanation: '15 − 7 : on retire 7 à 15, il reste 8.'
+        },
+        {
+          id: '4',
+          text: 'Quel est le plus petit nombre premier pair ?',
+          options: [
+            { label: 'A. 1', isCorrect: false, explanation: '1 n\'est pas un nombre premier.' },
+            { label: 'B. 2', isCorrect: true, explanation: '2 est le plus petit nombre premier pair.' },
+            { label: 'C. 3', isCorrect: false, explanation: '3 est premier mais impair.' },
+            { label: 'D. 4', isCorrect: false, explanation: '4 n\'est pas premier (2 × 2).' }
+          ],
+          explanation: '2 est le seul nombre premier pair, c\'est le plus petit.'
+        },
+        {
+          id: '5',
+          text: 'Quel est le résultat de 8 × 4 ?',
+          options: [
+            { label: 'A. 12', isCorrect: false, explanation: '12 est 8 + 4, pas le produit.' },
+            { label: 'B. 24', isCorrect: false, explanation: '24 n\'est pas le résultat.' },
+            { label: 'C. 32', isCorrect: true, explanation: '8 × 4 égale bien 32.' },
+            { label: 'D. 36', isCorrect: false, explanation: '36 est 6 × 6, pas 8 × 4.' }
+          ],
+          explanation: '8 × 4 = 32. C\'est la multiplication par 4 de 8.'
+        },
+        {
+          id: '6',
+          text: 'Quel mois suit juin ?',
+          options: [
+            { label: 'A. Mai', isCorrect: false, explanation: 'Mai précède juin.' },
+            { label: 'B. Juillet', isCorrect: true, explanation: 'Juillet suit juin.' },
+            { label: 'C. Août', isCorrect: false, explanation: 'Août suit juillet.' },
+            { label: 'D. Septembre', isCorrect: false, explanation: 'Septembre suit août.' }
+          ],
+          explanation: 'L\'année lunaire : juin est suivi de juillet.'
+        },
+        {
+          id: '7',
+          text: 'Combien de côtés a un hexagone ?',
+          options: [
+            { label: 'A. 5', isCorrect: false, explanation: '5 côtés c\'est un pentagone.' },
+            { label: 'B. 6', isCorrect: true, explanation: 'Hexagone signifie 6 côtés.' },
+            { label: 'C. 7', isCorrect: false, explanation: '7 côtés c\'est un héptagone.' },
+            { label: 'D. 8', isCorrect: false, explanation: '8 côtés c\'est un octogone.' }
+          ],
+          explanation: 'Un hexagone a 6 côtés (du grec "hex" = six).'
+        },
+        {
+          id: '8',
+          text: 'Quelle est la capitale de la Côte d\'Ivoire ?',
+          options: [
+            { label: 'A. Abidjan', isCorrect: true, explanation: 'Abidjan est la capitale économique de la Côte d\'Ivoire.' },
+            { label: 'B. Yamoussoukro', isCorrect: false, explanation: 'Yamoussoukro est la capitale politique, mais Abidjan est la plus grande ville.' },
+            { label: 'C. Bouaké', isCorrect: false, explanation: 'Bouaké est une grande ville du centre.' },
+            { label: 'D. San-Pédro', isCorrect: false, explanation: 'San-Pédro est une ville portuaire.' }
+          ],
+          explanation: 'Abidjan est la capitale économique et la plus grande ville de la Côte d\'Ivoire, tandis que Yamoussoukro est la capitale politique.'
+        }
+      ];
+      state.questions = demoQuestions;
+      state.currentQuestionIndex = 0;
+      state.score = 0;
+      state.total = 0;
+      renderQCM();
+      updateStats();
+      showQCM();
+    }
+
+    // Afficher la zone QCM et masquer les contrôles
+    function showQCM() {
+      elements.controls.style.display = 'none';
+      elements.qcmCard.style.display = 'block';
+      elements.noQcm.style.display = 'none';
+    }
+
+    // Basculer thème
+    elements.darkToggle.addEventListener('click', () => {
+      state.theme = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', state.theme);
+      initTheme();
+    });
+
+    // Mode démo - activer/désactiver avec un bouton
+    // elements already defined above, demoToggle added there
+
+    // Mettre à jour les options de sujet
+    function updateSubjectOptions() {
+      const level = elements.levelSelect.value;
+      elements.subjectSelect.disabled = !level;
+      elements.subjectSelect.innerHTML = '<option value="">Sélectionner un sujet</option>';
+
+      if (level) {
+        const subjectOptions = getSubjectsForLevel(level);
+        subjectOptions.forEach(subj => {
+          const opt = document.createElement('option');
+          opt.value = subj;
+          opt.textContent = subj;
+          elements.subjectSelect.appendChild(opt);
+        });
+      }
+    }
+
+    // Sujets par niveau
+    function getSubjectsForLevel(level) {
+      const subjectsMap = {
+        CEPE: ['mathematiques', 'francais', 'svt', 'histoire_geo'],
+        BEPC: ['mathematiques', 'physique_chimie', 'svt', 'francais', 'histoire_geo', 'anglais'],
+        BAC: ['mathematiques', 'francais', 'physique', 'svt', 'chimie', 'philosophie', 'histoire_geo', 'anglais', 'economie_gestion'],
+      };
+      return subjectsMap[level] || [];
+    }
+
+    // Charger les QCM via le CLI
+    async function loadQCM() {
+      const level = elements.levelSelect.value;
+      const subject = elements.subjectSelect.value;
+      const count = parseInt(elements.countInput.value) || 5;
+
+      if (!level || !subject) {
+        elements.noQcm.style.display = 'block';
+        elements.qcmCard.style.display = 'none';
+        elements.controls.style.display = 'block';
+        return;
+      }
+
+      try {
+        state.currentQuestionIndex = 0;
+        state.score = 0;
+        state.total = 0;
+        elements.loading = document.createElement('div');
+        elements.loading.className = 'loading';
+        elements.loading.textContent = 'Chargement en cours...';
+        elements.controls.appendChild(elements.loading);
+
+        // Appeler le CLI via fetch
+        const response = await fetch(`/api/qcm?level=${level}&subject=${subject}&count=${count}`);
+        const result = await response.json();
+
+        elements.controls.removeChild(elements.loading);
+
+        if (!result || result.length === 0) {
+          elements.noQcm.style.display = 'block';
+          elements.qcmCard.style.display = 'none';
+          elements.controls.style.display = 'block';
+          return;
+        }
+
+        state.questions = result;
+        renderQCM();
+        updateStats();
+        showQCM();
+      } catch (err) {
+        console.error('Erreur QCM:', err);
+        elements.controls.removeChild(elements.loading);
+        showError('Erreur lors du chargement des QCM. Le serveur CLI peut ne pas être démarré.');
+      }
+    }
+
+    // Renderer le QCM courant
+    function renderQCM() {
+      const q = state.questions[state.currentQuestionIndex];
+      if (!q) return;
+
+      elements.questionText.textContent = q.text || 'Question sans texte';
+
+      const options = q.options || [];
+      elements.optionsGrid.innerHTML = '';
+
+      options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.type = 'button';
+        btn.dataset.index = idx;
+        btn.dataset.correct = opt.isCorrect !== undefined ? opt.isCorrect.toString() : '0';
+        btn.innerHTML = `
+          <span class="option-label">${opt.label || String.fromCharCode(65 + idx)}</span>
+          <span class="option-feedback" id="feedback-${idx}"></span>
+        `;
+
+        btn.addEventListener('click', () => selectAnswer(btn, idx, opt.isCorrect !== undefined ? opt.isCorrect : opt.isCorrect === true));
+        elements.optionsGrid.appendChild(btn);
+      });
+
+      // Progress
+      const progress = ((state.currentQuestionIndex + 1) / state.questions.length) * 100;
+      elements.progressFill.style.width = `${progress}%`;
+    }
+
+    // Sélectionner réponse
+    function selectAnswer(btn, idx, isCorrect) {
+      // Désélectionner toutes les options
+      document.querySelectorAll('.option-btn').forEach(b => {
+        b.classList.remove('selected', 'correct', 'incorrect');
+        const feedback = document.getElementById(`feedback-${b.dataset.index}`);
+        if (feedback) feedback.classList.remove('visible');
+      });
+
+      // Marquer la sélection
+      btn.classList.add('selected');
+
+      // Si c'est la bonne réponse, marquer aussi
+      if (isCorrect) {
+        btn.classList.add('correct');
+        state.score++;
+      } else {
+        btn.classList.add('incorrect');
+        // Trouver la bonne réponse et la marquer
+        document.querySelectorAll('.option-btn').forEach(b => {
+          if (b.dataset.correct === '1') {
+            b.classList.add('correct');
+          }
+        });
+      }
+      state.total++;
+
+      // Afficher le feedback
+      const feedbacks = document.querySelectorAll('.option-feedback');
+      feedbacks.forEach((fb, i) => {
+        fb.classList.add('visible');
+        if (parseInt(btn.dataset.index) === i) {
+          fb.style.color = isCorrect ? 'var(--success)' : 'var(--error)';
+        }
+      });
+
+      state.selectedAnswer = isCorrect;
+
+      // Afficher les résultats
+      elements.resultCorrect.style.display = isCorrect ? 'block' : 'none';
+      elements.resultIncorrect.style.display = !isCorrect ? 'block' : 'none';
+
+      // Afficher l'explication (niveau question + niveau option)
+      renderExplanation(isCorrect);
+
+      // Désactiver les boutons de réponse (mais pas "Question suivante")
+      document.querySelectorAll('.option-btn:not(#nextBtn)').forEach(b => b.disabled = true);
+      elements.nextBtn.disabled = false;
+      elements.nextBtn.style.display = 'inline-block';
+    }
+
+    // Afficher l'explication détaillée
+    function renderExplanation(isCorrect) {
+      const q = state.questions[state.currentQuestionIndex];
+      if (!q) return;
+
+      const parts = [];
+      if (q.explanation) {
+        parts.push(q.explanation);
+      }
+      // Explication de l'option sélectionnée si elle existe
+      const selectedBtn = document.querySelector('.option-btn.selected');
+      if (selectedBtn) {
+        const optIdx = parseInt(selectedBtn.dataset.index);
+        const opt = q.options && q.options[optIdx];
+        if (opt && opt.explanation && opt.explanation !== q.explanation) {
+          parts.push(opt.explanation);
+        }
+      }
+
+      if (parts.length === 0) {
+        elements.explanation.textContent = isCorrect
+          ? 'Bonne réponse ! Continuez à réviser pour sécuriser ce sujet.'
+          : 'Révoyez le cours pour ce sujet : la bonne réponse est celle qui correspond au cours attendu.';
+        elements.explanation.classList.add('visible');
+        return;
+      }
+
+      elements.explanation.textContent = parts.join('\n\n');
+      elements.explanation.classList.add('visible');
+    }
+
+    // Question suivante
+    function nextQuestion() {
+      state.currentQuestionIndex++;
+      elements.explanation.classList.remove('visible');
+
+      if (state.currentQuestionIndex < state.questions.length) {
+        renderQCM();
+        elements.nextBtn.style.display = 'none';
+        document.querySelectorAll('.option-btn').forEach(b => {
+          b.classList.remove('selected', 'correct', 'incorrect');
+          const feedback = document.getElementById(`feedback-${b.dataset.index}`);
+          if (feedback) feedback.classList.remove('visible');
+          b.disabled = false;
+        });
+      } else {
+        showResult();
+      }
+    }
+
+    // Afficher résultat final
+    function showResult() {
+      const percentage = Math.round((state.score / state.questions.length) * 100);
+      const level = elements.levelSelect.value;
+      const subject = elements.subjectSelect.value;
+
+      // Sauvegarder dans l'historique
+      saveHistory(level, subject, state.score, state.questions.length);
+
+      elements.resultModal.classList.add('visible');
+      elements.modalTitle.textContent = percentage >= 50 ? 'Félicitations !' : 'Continuez vos efforts !';
+      elements.modalMessage.innerHTML = `
+        <div class="score-summary visible">
+          <div class="score-big">${state.score}/${state.questions.length}</div>
+          <div class="score-label">Score Final</div>
+          <div class="score-detail">Taux de réussite : ${percentage}%</div>
+        </div>
+        <p>Révision pour ${level} - ${subject} terminée.</p>
+      `;
+    }
+
+    // Sauvegarder la progression localement
+    function saveHistory(level, subject, score, total) {
+      const history = JSON.parse(localStorage.getItem('ropero_history') || '[]');
+      history.push({
+        date: new Date().toISOString(),
+        level,
+        subject,
+        score,
+        total,
+        percentage: Math.round((score / total) * 100)
+      });
+      localStorage.setItem('ropero_history', JSON.stringify(history.slice(-50))); // Garder les 50 derniers
+    }
+
+    // Fermer le modal
+    function closeModal() {
+      elements.resultModal.classList.remove('visible');
+      elements.modalTitle.textContent = 'Résultat';
+      elements.modalMessage.textContent = '';
+    }
+
+    // Ouvrir le modal d'ajout de question (enseignant)
+    function openTeacherModal() {
+      const modal = `
+        <div class="teacher-modal" id="teacherModal" role="dialog" aria-modal="true">
+          <div class="teacher-modal-content">
+            <button class="teacher-modal-close" aria-label="Fermer" id="teacherModalClose">&times;</button>
+            <h2>Ajouter une nouvelle question</h2>
+            <form id="teacherQuestionForm">
+              <div class="form-group">
+                <label for="teacherLevel">Niveau</label>
+                <select id="teacherLevel" name="level">
+                  <option value="CEPE">CEPE</option>
+                  <option value="BEPC">BEPC</option>
+                  <option value="BAC">BAC</option>
+                  <option value="BTS">BTS</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="teacherSubject">Matière</label>
+                <select id="teacherSubject" name="subject">
+                  <option value="Français">Français</option>
+                  <option value="Mathématiques">Mathématiques</option>
+                  <option value="Anglais">Anglais</option>
+                  <option value="Physique-Chimie">Physique-Chimie</option>
+                  <option value="SVT">SVT</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="teacherQuestion">Question</label>
+                <textarea id="teacherQuestion" name="question" rows="3" required></textarea>
+              </div>
+              <div class="form-group">
+                <label for="teacherCorrect">Réponse correcte</label>
+                <input type="text" id="teacherCorrect" name="correct" required>
+              </div>
+              <div class="form-group">
+                <label for="teacherExplanation">Explication</label>
+                <textarea id="teacherExplanation" name="explanation" rows="3" required></textarea>
+              </div>
+              <div class="form-group">
+                <label for="teacherOptions">Options (séparées par virgule)</label>
+                <input type="text" id="teacherOptions" name="options" required>
+                <small>Exemple: A. Option 1, B. Option 2, C. Option 3, D. Option 4</small>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Enregistrer la question</button>
+                <button type="button" class="btn-secondary" id="teacherModalCancel">Annuler</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+      elements.controls.insertAdjacentHTML('beforeend', modal);
+      document.getElementById('teacherModal').classList.add('visible');
+
+      // Gestion du formulaire
+      const teacherModalClose = document.getElementById('teacherModalClose');
+      if (teacherModalClose) {
+        teacherModalClose.addEventListener('click', closeTeacherModal);
+      }
+
+      document.getElementById('teacherQuestionForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const question = {
+          level: document.getElementById('teacherLevel').value,
+          subject: document.getElementById('teacherSubject').value,
+          question: document.getElementById('teacherQuestion').value,
+          correct: document.getElementById('teacherCorrect').value,
+          explanation: document.getElementById('teacherExplanation').value,
+          options: document.getElementById('teacherOptions').value.split(',').map(o => o.trim())
+        };
+        // Envoi au serveur (via API)
+        fetch('/api/teacher/questions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(question)
+        })
+        .then(res => res.json())
+        .then(data => {
+          closeTeacherModal();
+          // Rafraîchir les questions affichées
+          if (typeof viewAllQuestions === 'function') viewAllQuestions();
+        })
+        .catch(err => console.error('Erreur:', err));
+      });
+
+      // Annuler
+      document.getElementById('teacherModalCancel').addEventListener('click', closeTeacherModal);
+    }
+
+    function closeTeacherModal() {
+      const modal = document.getElementById('teacherModal');
+      if (modal) {
+        modal.classList.remove('visible');
+        setTimeout(() => modal.remove(), 300);
+      }
+    }
+
+    // Voir toutes les questions
+    function viewAllQuestions() {
+      // TODO: Implémenter l'affichage de toutes les questions
+      alert('Fonctionnalité en cours de développement');
+    }
+
+    // Afficher erreur
+    function showError(msg) {
+      const errorEl = document.createElement('div');
+      errorEl.className = 'error';
+      errorEl.textContent = msg;
+      elements.controls.appendChild(errorEl);
+      setTimeout(() => errorEl.remove(), 5000);
+    }
+
+    // État des flashcards
+    const fcState = {
+      cards: [],
+      index: 0,
+    };
+
+    // Éléments des sections
+    const fcElements = {
+      tabs: document.getElementById('tabs'),
+      tabBtns: document.querySelectorAll('.tab-btn'),
+      qcmControls: document.querySelector('[data-section="qcm"]'),
+      flashcardControls: document.getElementById('flashcardControls'),
+      premiumControls: document.getElementById('premiumControls'),
+      historyControls: document.getElementById('historyControls'),
+      historyList: document.getElementById('historyList'),
+      clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+      fcLevelSelect: document.getElementById('fcLevelSelect'),
+      fcSubjectSelect: document.getElementById('fcSubjectSelect'),
+      cardFront: document.getElementById('cardFront'),
+      cardBack: document.getElementById('cardBack'),
+      fcProgress: document.getElementById('fcProgress'),
+      flashcard: document.getElementById('flashcard'),
+      fcPrev: document.getElementById('fcPrev'),
+      fcNext: document.getElementById('fcNext'),
+      unlockBtn: document.getElementById('unlockBtn'),
+      statsGrid: document.getElementById('statsGrid'),
+      addQuestionBtn: document.getElementById('addQuestionBtn'),
+      viewQuestionsBtn: document.getElementById('viewQuestionsBtn'),
+    };
+
+    // Basculer l'onglet actif
+    function showSection(tab) {
+      fcElements.tabBtns.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.tab === tab) btn.classList.add('active');
+      });
+
+      fcElements.qcmControls.style.display = tab === 'qcm' ? 'block' : 'none';
+      fcElements.flashcardControls.style.display = tab === 'flashcards' ? 'block' : 'none';
+      fcElements.premiumControls.style.display = tab === 'premium' ? 'block' : 'none';
+      fcElements.historyControls.style.display = tab === 'history' ? 'block' : 'none';
+
+      // Masquer le QCM quand on change d'onglet
+      document.getElementById('qcmCard').style.display = 'none';
+    }
+
+    // Rendre l'historique de révision
+    function renderHistory() {
+      const history = JSON.parse(localStorage.getItem('ropero_history') || '[]');
+      const list = fcElements.historyList;
+      list.innerHTML = '';
+
+      if (history.length === 0) {
+        list.innerHTML = '<p style="color:var(--muted); font-style:italic;">Aucun historique pour l\'instant.</p>';
+        return;
+      }
+
+      history.slice().reverse().forEach(entry => {
+        const pct = entry.percentage || Math.round((entry.score / entry.total) * 100);
+        const bar = document.createElement('div');
+        bar.className = 'history-bar';
+        bar.style.width = `${Math.min(pct, 100)}%`;
+
+        const row = document.createElement('div');
+        row.className = 'history-row';
+        row.innerHTML = `
+          <div class="history-info">
+            <strong>${escapeHtml(entry.subject || 'Sujet')}</strong>
+            <span>(${entry.level || '—'})</span>
+            <span style="color:var(--muted); margin-left:0.5rem;">${new Date(entry.date).toLocaleString('fr-FR')}</span>
+          </div>
+          <div class="history-score">
+            <div style="font-weight:bold;">${entry.score} / ${entry.total}</div>
+            <div style="color:var(--muted); font-size:0.85rem;">${pct}%</div>
+          </div>
+        `;
+        row.appendChild(bar);
+        list.appendChild(row);
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    fcElements.tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        showSection(btn.dataset.tab);
+        if (btn.dataset.tab === 'flashcards') loadFlashcards();
+        if (btn.dataset.tab === 'history') renderHistory();
+      });
+    });
+
+    // Effacer l'historique
+    fcElements.clearHistoryBtn.addEventListener('click', () => {
+      localStorage.removeItem('ropero_history');
+      renderHistory();
+    });
+
+    // Charger les flashcards
+    async function loadFlashcards() {
+      const level = fcElements.fcLevelSelect.value;
+      const subject = fcElements.fcSubjectSelect.value;
+      fcElements.cardFront.textContent = 'Chargement...';
+      fcElements.cardBack.textContent = '';
+      fcState.index = 0;
+      fcElements.flashcard.classList.remove('flipped');
+
+      try {
+        const response = await fetch(`/api/flashcards?level=${encodeURIComponent(level)}&subject=${encodeURIComponent(subject)}`);
+        const cards = await response.json();
+
+        if (!cards || cards.length === 0) {
+          fcElements.cardFront.textContent = 'Aucune fiche pour ce sujet.';
+          fcElements.cardBack.textContent = '';
+          fcElements.fcProgress.textContent = '';
+          return;
+        }
+
+        fcState.cards = cards;
+        renderFlashcard();
+      } catch (err) {
+        console.error('Erreur flashcards:', err);
+        fcElements.cardFront.textContent = 'Erreur lors du chargement des fiches.';
+        fcElements.cardBack.textContent = '';
+      }
+    }
+
+    // Rendre la fiche courante
+    function renderFlashcard() {
+      if (!fcState.cards || fcState.cards.length === 0) return;
+      const card = fcState.cards[fcState.index];
+      fcElements.cardFront.textContent = card.front;
+      fcElements.cardBack.textContent = card.back || 'Réponse à découvrir...';
+      fcElements.fcProgress.textContent = `Fiche ${fcState.index + 1} / ${fcState.cards.length}`;
+      fcElements.flashcard.classList.remove('flipped');
+    }
+
+    fcElements.fcLevelSelect.addEventListener('change', loadFlashcards);
+    fcElements.fcSubjectSelect.addEventListener('change', loadFlashcards);
+    fcElements.flashcard.addEventListener('click', () => {
+      fcElements.flashcard.classList.toggle('flipped');
+    });
+    fcElements.fcNext.addEventListener('click', () => {
+      if (fcState.index < fcState.cards.length - 1) {
+        fcState.index++;
+        renderFlashcard();
+      }
+    });
+    fcElements.fcPrev.addEventListener('click', () => {
+      if (fcState.index > 0) {
+        fcState.index--;
+        renderFlashcard();
+      }
+    });
+
+    // Débloquer Premium
+    fcElements.unlockBtn.addEventListener('click', () => {
+      alert('Redirection vers le paiement Mobile Money (Wave, Orange Money, MTN MoMo) — 1 500 FCFA/mois.');
+    });
+
+    // Verrouiller le contenu Premium si non abonné
+    const isPremium = localStorage.getItem('ropero_premium') === 'true';
+    if (!isPremium) {
+      fcElements.tabBtns.forEach(btn => {
+        if (btn.dataset.tab === 'premium') btn.classList.add('locked');
+      });
+    }
+
+    // PWA Installation
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          installBtn.style.display = 'none';
+        }
+        deferredPrompt = null;
+      } else if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
+        document.getElementById('iosInstall').style.display = 'block';
+      }
+    });
+
+    // Network Status
+    function updateNetworkStatus() {
+      const badge = document.getElementById('networkStatus');
+      const text = badge.querySelector('.status-text');
+      if (navigator.onLine) {
+        badge.className = 'network-badge online';
+        text.textContent = 'En ligne';
+      } else {
+        badge.className = 'network-badge offline';
+        text.textContent = 'Hors ligne';
+      }
+    }
+    window.addEventListener('online', updateNetworkStatus);
+    window.addEventListener('offline', updateNetworkStatus);
+    updateNetworkStatus();
+
+    // Initialiser
+    initTheme();
+    initDemoMode();
+    updateSubjectOptions();
+
+    // Événements
+    elements.startBtn.addEventListener('click', () => {
+      if (state.isDemo) {
+        loadDemoQuestions();
+      } else {
+        loadQCM();
+      }
+    });
+    elements.nextBtn.addEventListener('click', nextQuestion);
+    elements.modalClose.addEventListener('click', closeModal);
+
+    // Mode démo
+    elements.demoToggle.addEventListener('click', () => {
+      state.isDemo = !state.isDemo;
+      localStorage.setItem('ropero_demo', state.isDemo ? '1' : '0');
+      updateDemoUI();
+    });
+
+    // Boutons du mode enseignant
+    elements.addQuestionBtn.addEventListener('click', () => {
+      openTeacherModal();
+    });
+
+    elements.viewQuestionsBtn.addEventListener('click', () => {
+      viewAllQuestions();
+    });
+
+    // Mode enseignant
+    elements.teacherToggle.addEventListener('click', () => {
+      state.isTeacher = !state.isTeacher;
+      localStorage.setItem('ropero_teacher', state.isTeacher ? '1' : '0');
+      toggleTeacherUI();
+    });
+
+    // Fermer le modal enseignant en cliquant sur la croix (deferred listener)
+    // (handled dynamically when modal is created)
+
+    // Fermer le modal en cliquant dehors
+    elements.resultModal.addEventListener('click', (e) => {
+      if (e.target === elements.resultModal) {
+        closeModal();
+      }
+    });
+
+    // Service Worker PWA — installation offline
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
