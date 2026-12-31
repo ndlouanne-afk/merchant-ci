@@ -48,4 +48,13 @@ android/
 _backup_*/
 _probe.cjs
 _test_chat.cjs
-.claude/
+.claude/node_modules/
+dist/
+dist-client/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Windows crontab
+tmp/
